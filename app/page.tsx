@@ -1,0 +1,213 @@
+import Link from 'next/link';
+import AtlasExplorer from '@/components/atlas/AtlasExplorer';
+import SearchBox from '@/components/SearchBox';
+import UrgencyScale from '@/components/UrgencyScale';
+import JsonLd from '@/components/JsonLd';
+import { kompas } from '@/lib/content/kompas';
+import { comparisons } from '@/lib/content/comparisons';
+import { posts } from '@/lib/content/posts';
+import { doctor, doctorFullName } from '@/lib/content/doctor';
+import { site } from '@/lib/site';
+
+export default function HomePage() {
+  const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const cities = Array.from(new Set(doctor.places.map((p) => p.city)));
+
+  return (
+    <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: site.name,
+          url: site.url,
+          inLanguage: 'pl',
+          author: { '@type': 'Physician', name: `${doctor.firstName} ${doctor.lastName}` },
+        }}
+      />
+
+      <AtlasExplorer
+        layout="hero"
+        intro={
+          <>
+            <span className="eyebrow">
+              {doctorFullName} · {doctor.specialties.join(' i ').toLowerCase()}
+            </span>
+            <h1>
+              Zrozum swoje ciało.
+              <br />
+              Wiedz, <em>gdzie iść</em>.
+            </h1>
+            <p className="lead">
+              Obróć model, kliknij narząd i dowiedz się, jak działa. A gdy coś się dzieje – sprawdź, jak pilne to jest
+              i do kogo się zgłosić.
+            </p>
+            <div className="hero-search">
+              <p className="eyebrow" style={{ display: 'block', marginBottom: '0.6rem' }}>
+                Co się dzieje?
+              </p>
+              <SearchBox />
+              <div className="hero-tiles">
+                {kompas.slice(0, 6).map((k) => (
+                  <Link key={k.slug} href={`/kompas?sytuacja=${k.slug}`} className="tile-link">
+                    <span aria-hidden="true">{k.icon}</span> {k.title}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </>
+        }
+        gridTitle="Ciało od środka"
+        gridLead="Kliknij narząd – rozwiną się najważniejsze informacje: co robi, z czym współpracuje, jak o niego dbać i kiedy nie czekać z wizytą."
+      />
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Trzy pytania, z którymi przychodzą pacjenci</span>
+              <h2 style={{ margin: 0 }}>Od objawu do właściwych drzwi</h2>
+            </div>
+          </div>
+          <div className="cards-3">
+            <Link href="/kompas" className="card pillar">
+              <span className="pillar-num">01</span>
+              <h3>Jak pilne to jest?</h3>
+              <p>Kilka pytań i wiesz, czy dzwonić na 112, jechać na SOR, iść do lekarza rodzinnego czy zostać w domu.</p>
+              <span className="link-arrow">Otwórz Kompas →</span>
+            </Link>
+            <Link href="/atlas" className="card pillar">
+              <span className="pillar-num">02</span>
+              <h3>Do kogo z tym?</h3>
+              <p>Przy każdym narządzie tryb „Coś mi dolega”: pierwszy krok, właściwi specjaliści i sygnały alarmowe.</p>
+              <span className="link-arrow">Otwórz Atlas →</span>
+            </Link>
+            <Link href="/czym-sie-rozni" className="card pillar">
+              <span className="pillar-num">03</span>
+              <h3>Czym to się różni?</h3>
+              <p>Kaszel suchy czy mokry, przeziębienie czy grypa, astma czy POChP – porównania obok siebie.</p>
+              <span className="link-arrow">Zobacz porównania →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Kolory pilności</span>
+              <h2 style={{ margin: 0 }}>Jeden system na całej stronie</h2>
+            </div>
+            <p className="muted">
+              Każdy wynik Kompasu i każda karta objawów ma swój kolor. Czerwony zawsze znaczy jedno: nie czekaj, dzwoń na
+              112.
+            </p>
+          </div>
+          <UrgencyScale />
+          <div style={{ marginTop: '1.5rem' }}>
+            <Link href="/kompas" className="btn btn-primary">
+              Sprawdź, co zrobić teraz
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Czym to się różni?</span>
+              <h2 style={{ margin: 0 }}>Podobne objawy, różne sprawy</h2>
+            </div>
+            <Link href="/czym-sie-rozni" className="btn btn-ghost">
+              Wszystkie porównania
+            </Link>
+          </div>
+          <div className="cards-3">
+            {comparisons.slice(0, 3).map((c) => (
+              <Link key={c.slug} href={`/czym-sie-rozni/${c.slug}`} className="card post-card">
+                <span className={`chip chip-level-${c.level}`} style={{ alignSelf: 'flex-start' }}>
+                  {c.level === 'podstawy' ? 'Podstawy' : 'Dla dociekliwych'}
+                </span>
+                <div className="versus">
+                  <span>{c.a}</span>
+                  <i>czy</i>
+                  <span>{c.b}</span>
+                </div>
+                <span className="link-arrow">Porównaj →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Z gabinetu</span>
+              <h2 style={{ margin: 0 }}>Pacjent pyta, lekarz odpowiada</h2>
+            </div>
+            <Link href="/z-gabinetu" className="btn btn-ghost">
+              Wszystkie wpisy
+            </Link>
+          </div>
+          <div className="cards-3">
+            {latest.map((p) => (
+              <Link key={p.slug} href={`/z-gabinetu/${p.slug}`} className="card post-card">
+                <blockquote>„{p.question}”</blockquote>
+                <h3>{p.title}</h3>
+                <span className="link-arrow">Czytaj →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band-dark">
+        <div className="container doctor-hero" style={{ padding: 0 }}>
+          <div className="portrait" aria-hidden="true">
+            {doctor.firstName[0]}
+            {doctor.lastName[0]}
+          </div>
+          <div>
+            <span className="eyebrow" style={{ color: 'var(--glow)' }}>
+              O lekarzu
+            </span>
+            <h2>{doctorFullName}</h2>
+            <p className="muted">{doctor.specialties.join(' · ')}</p>
+            <p style={{ maxWidth: '58ch' }}>{doctor.intro}</p>
+            <p className="muted">Przyjmuje: {cities.join(', ')}.</p>
+            <div className="tag-row" style={{ gap: '0.6rem', marginTop: '1.2rem' }}>
+              <a className="btn btn-primary" href={doctor.bookingUrl} target="_blank" rel="noopener noreferrer">
+                Umów wizytę
+              </a>
+              <Link className="btn btn-light" href="/lekarz">
+                Profil i adresy gabinetów
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="card" style={{ display: 'grid', gap: '0.6rem', textAlign: 'center', padding: '2.5rem 1.5rem' }}>
+            <span className="eyebrow">Teczka na wizytę</span>
+            <h2 style={{ margin: 0 }}>Przyjdź do lekarza przygotowany</h2>
+            <p className="muted" style={{ margin: '0 auto', maxWidth: '56ch' }}>
+              Objawy, leki, pytania i kalkulator paczkolat – w jednej kartce do wydrukowania. Nic nie jest wysyłane ani
+              zapisywane.
+            </p>
+            <div>
+              <Link href="/teczka" className="btn btn-primary">
+                Przygotuj Teczkę
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,2 +1,76 @@
-# abprivateblog
-Private blog for my dad! I love you
+# Oddech i Ciało – strona lek. Arkadiusza Brodowskiego
+
+Private blog for my dad! I love you ❤️
+
+Edukacyjna strona i blog pulmonologa i internisty. Next.js 15 + React 19 + three.js, bez bazy danych
+i bez zewnętrznych usług – wszystkie treści są w plikach w `lib/content`.
+
+## Uruchomienie (VS Code)
+
+Potrzebny jest Node.js 18.18 lub nowszy (najlepiej 20 albo 22).
+
+```bash
+npm install
+npm run dev
+```
+
+Strona działa pod adresem http://localhost:3000.
+
+Wersja produkcyjna:
+
+```bash
+npm run build
+npm start
+```
+
+Sprawdzenie typów: `npm run typecheck`.
+
+## Co jest na stronie
+
+| Adres | Co to jest |
+| --- | --- |
+| `/` | Hero z obracającym się modelem 3D, wyszukiwarką „Co się dzieje?” i siatką narządów |
+| `/atlas` | Atlas ciała – model 3D z przełącznikiem układów i panelem narządu |
+| `/atlas/[narząd]` | Pełny artykuł: tryby „Jak to działa?” i „Coś mi dolega” |
+| `/kompas` | Kompas „Jak pilne to jest?” – pytania prowadzące do koloru pilności |
+| `/czym-sie-rozni` | Porównania obok siebie (kaszel suchy czy mokry, astma czy POChP…) |
+| `/z-gabinetu` | Wpisy „Pacjent pyta” z wersją w 30 sekund i miejscem na nagranie audio |
+| `/teczka` | Teczka na wizytę z kalkulatorem paczkolat – do druku, nic nie jest wysyłane |
+| `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
+| `/informacje` | Zastrzeżenia medyczne i prywatność |
+
+## Model 3D
+
+Model jest zbudowany w kodzie z prostych brył three.js (`components/atlas/bodyModel.ts`) – nie używa żadnych
+plików 3D z internetu, więc nie ma problemu z licencjami. Każdy narząd ma nazwę (slug) taką samą jak w
+`lib/content/organs.ts`. Gdy przeglądarka nie obsługuje WebGL, pokazuje się wersja zastępcza, a siatka narządów
+działa zawsze.
+
+## Jak edytować treści
+
+Wszystko jest w `lib/content`:
+
+- `organs.ts` – narządy (co robi, dla dociekliwych, powiązania, ciekawostka, jak dbać, objawy, sygnały alarmowe)
+- `kompas.ts` – sytuacje w Kompasie (pytania → wyniki z kolorem pilności)
+- `comparisons.ts` – porównania
+- `posts.ts` – wpisy „Z gabinetu”
+- `doctor.ts` – dane taty i adresy
+
+Każda treść medyczna ma pole `reviewed: false`. Dopóki tata jej nie sprawdzi, strona pokazuje czytelnikowi
+informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmień na `reviewed: true` – pojawi się
+„Sprawdzone przez lek. Arkadiusza Brodowskiego”.
+
+## Do zrobienia przed publikacją
+
+- [ ] Tata czyta i poprawia **wszystkie** treści medyczne, potem `reviewed: true`
+- [ ] Potwierdzić numer PWZ (w `doctor.ts` jest numer z publicznych katalogów) → `pwzConfirmed: true`
+- [ ] Prawdziwe zdjęcie taty zamiast inicjałów (`app/lekarz/page.tsx`, `app/page.tsx`)
+- [ ] Kilka zdań o tacie w `doctor.ts` (`about`) i pełna nazwa szpitala w Piekarach Śląskich
+- [ ] Sprawdzić numery telefonów NFZ i godziny nocnej i świątecznej opieki
+- [ ] Nazwa strony (`lib/site.ts`, teraz „Oddech i Ciało”) i domena
+- [ ] Ustawić `NEXT_PUBLIC_SITE_URL` (np. w Vercel) na docelowy adres
+- [ ] Przegląd stron „Informacje prawne” przez osobę znającą RODO
+
+## Publikacja
+
+Najprościej przez [Vercel](https://vercel.com): import repozytorium z GitHuba, bez dodatkowej konfiguracji.
