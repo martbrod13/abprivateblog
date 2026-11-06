@@ -1,0 +1,17 @@
+# zależności
+/node_modules
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts.bak
+*.tsbuildinfo
+
+# środowisko
+.env
+.env*.local
+
+# systemowe
+.DS_Store
+npm-debug.log*
+.vercel

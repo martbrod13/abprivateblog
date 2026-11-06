@@ -1,0 +1,82 @@
+import { organs } from './organs';
+import { kompas } from './kompas';
+import { comparisons } from './comparisons';
+import { posts } from './posts';
+
+export type SearchKind = 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu';
+
+export interface SearchItem {
+  title: string;
+  href: string;
+  kind: SearchKind;
+  text: string;
+}
+
+export function normalize(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ł/g, 'l')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buildSearchIndex(): SearchItem[] {
+  const items: SearchItem[] = [];
+  for (const s of kompas) {
+    items.push({
+      title: s.title,
+      href: `/kompas?sytuacja=${s.slug}`,
+      kind: 'Kompas',
+      text: normalize([s.title, ...s.keywords].join(' ')),
+    });
+  }
+  for (const o of organs) {
+    items.push({
+      title: o.name,
+      href: `/atlas/${o.slug}`,
+      kind: 'Narząd',
+      text: normalize([o.name, o.tagline, o.what, ...o.trouble.signs].join(' ')),
+    });
+  }
+  for (const c of comparisons) {
+    items.push({
+      title: c.title,
+      href: `/czym-sie-rozni/${c.slug}`,
+      kind: 'Porównanie',
+      text: normalize([c.title, c.a, c.b, c.intro].join(' ')),
+    });
+  }
+  for (const p of posts) {
+    items.push({
+      title: p.title,
+      href: `/z-gabinetu/${p.slug}`,
+      kind: 'Z gabinetu',
+      text: normalize([p.title, p.question, ...p.tags].join(' ')),
+    });
+  }
+  return items;
+}
+
+export function searchItems(index: SearchItem[], query: string, limit = 8): SearchItem[] {
+  const q = normalize(query);
+  if (q.length < 2) return [];
+  const words = q.split(' ').filter((w) => w.length > 1);
+  const scored = index
+    .map((item) => {
+      let score = 0;
+      const title = normalize(item.title);
+      for (const w of words) {
+        if (title.includes(w)) score += 3;
+        else if (item.text.includes(w)) score += 1;
+        else if (w.length > 4 && item.text.includes(w.slice(0, w.length - 2))) score += 0.5;
+      }
+      if (item.kind === 'Kompas') score += 0.2;
+      return { item, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((x) => x.item);
+}

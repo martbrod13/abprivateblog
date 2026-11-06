@@ -1,0 +1,112 @@
+import type { Comparison } from './types';
+
+// „Czym to się różni?” – porównania obok siebie.
+// Wersja robocza – do weryfikacji przez lekarza.
+
+export const comparisons: Comparison[] = [
+  {
+    slug: 'kaszel-suchy-czy-mokry',
+    title: 'Kaszel suchy czy mokry?',
+    a: 'Kaszel suchy',
+    b: 'Kaszel mokry',
+    level: 'podstawy',
+    intro: 'Rodzaj kaszlu to jedna z pierwszych rzeczy, o które pyta lekarz. Od niego zależy też, po jakie leki bez recepty w ogóle warto sięgać.',
+    rows: [
+      { label: 'Jak to brzmi', a: 'Drapiący, męczący, „szczekający” lub napadowy', b: 'Głębszy, „bulgoczący”, z odkrztuszaniem' },
+      { label: 'Wydzielina', a: 'Brak lub bardzo mało', b: 'Plwocina – biała, żółta lub zielonkawa' },
+      { label: 'Częste przyczyny', a: 'Początek infekcji, podrażnienie gardła, astma, refluks, niektóre leki na nadciśnienie', b: 'Infekcje oskrzeli, przewlekłe zapalenie oskrzeli u palaczy, rozstrzenie oskrzeli' },
+      { label: 'Po co organizmowi', a: 'Odruch na podrażnienie – często nie oczyszcza dróg oddechowych', b: 'Usuwa wydzielinę z dróg oddechowych – jest pożyteczny' },
+      { label: 'Leki bez recepty', a: 'Czasem leki przeciwkaszlowe – na krótko i nie razem z wykrztuśnymi', b: 'Leki wykrztuśne i dużo płynów; nie hamuj tego kaszlu' },
+    ],
+    takeaway: 'Nie łącz leków hamujących kaszel z lekami wykrztuśnymi – wydzielina zalega wtedy w oskrzelach. Kaszel często zmienia się z suchego w mokry w trakcie jednej infekcji.',
+    whenDoctor: ['kaszel trwa dłużej niż 3 tygodnie', 'pojawia się duszność lub świszczący oddech', 'plwocina ma domieszkę krwi', 'wysoka gorączka utrzymuje się ponad 3 dni'],
+    redFlag: 'Kaszel z ciężką dusznością lub odkrztuszaniem większej ilości krwi – dzwoń na 112.',
+    relatedOrgans: ['tchawica-i-oskrzela', 'pluca'],
+    reviewed: false,
+  },
+  {
+    slug: 'przeziebienie-czy-grypa',
+    title: 'Przeziębienie czy grypa?',
+    a: 'Przeziębienie',
+    b: 'Grypa',
+    level: 'podstawy',
+    intro: 'Obie choroby wywołują wirusy, ale grypa zwykle przebiega znacznie ciężej i częściej daje powikłania, m.in. zapalenie płuc.',
+    rows: [
+      { label: 'Początek', a: 'Stopniowy, w ciągu 1–2 dni', b: 'Nagły – „z godziny na godzinę”' },
+      { label: 'Gorączka', a: 'Brak lub niewielka', b: 'Często wysoka, z dreszczami' },
+      { label: 'Bóle mięśni', a: 'Rzadko, łagodne', b: 'Typowe, często silne' },
+      { label: 'Katar i kichanie', a: 'Typowe, na pierwszym planie', b: 'Mogą być, ale nie dominują' },
+      { label: 'Samopoczucie', a: 'Da się funkcjonować', b: 'Rozbicie, trudno wstać z łóżka' },
+      { label: 'Zapobieganie', a: 'Higiena, mycie rąk', b: 'Coroczne szczepienie – najskuteczniejsza ochrona' },
+    ],
+    takeaway: 'Szybkie testy na grypę i COVID-19 z apteki mogą pomóc odróżnić infekcje, ale wynik zawsze warto omówić z lekarzem, jeśli objawy są nasilone.',
+    whenDoctor: ['jesteś po 65. roku życia, w ciąży lub chorujesz przewlekle (np. na astmę, POChP, cukrzycę)', 'gorączka trwa ponad 3 dni', 'pojawia się duszność lub ból w klatce piersiowej', 'po poprawie stan nagle się pogarsza'],
+    redFlag: 'Duszność, sinienie ust, splątanie – dzwoń na 112.',
+    relatedOrgans: ['pluca', 'tchawica-i-oskrzela'],
+    reviewed: false,
+  },
+  {
+    slug: 'astma-czy-pochp',
+    title: 'Astma czy POChP?',
+    a: 'Astma',
+    b: 'POChP',
+    level: 'dociekliwi',
+    intro: 'Obie choroby dotyczą oskrzeli i mogą dawać kaszel oraz duszność, ale mają inne przyczyny, przebieg i leczenie. Rozpoznanie stawia lekarz – głównie na podstawie wywiadu i spirometrii.',
+    rows: [
+      { label: 'Kiedy się zaczyna', a: 'Często w dzieciństwie lub młodości, ale może w każdym wieku', b: 'Zwykle po 40. roku życia' },
+      { label: 'Główna przyczyna', a: 'Przewlekły stan zapalny, często z alergią', b: 'Wieloletnie palenie tytoniu lub narażenie na dymy i pyły' },
+      { label: 'Objawy', a: 'Zmienne – napady duszności, świszczący oddech, okresy bez objawów', b: 'Stałe i powoli narastające – duszność wysiłkowa, przewlekły kaszel z odkrztuszaniem' },
+      { label: 'Spirometria', a: 'Zwężenie oskrzeli zwykle ustępuje lub wyraźnie zmniejsza się po leku rozszerzającym', b: 'Zwężenie oskrzeli utrzymuje się także po leku rozszerzającym' },
+      { label: 'Wyzwalacze', a: 'Alergeny, wysiłek, zimne powietrze, infekcje', b: 'Infekcje i zanieczyszczenie powietrza mogą wywołać zaostrzenie' },
+      { label: 'Najważniejsze w leczeniu', a: 'Regularne leki wziewne przeciwzapalne', b: 'Rzucenie palenia, leki rozszerzające oskrzela, rehabilitacja oddechowa' },
+    ],
+    takeaway: 'Te dwie choroby mogą współistnieć. Spirometria to proste, bezbolesne badanie, które bardzo pomaga je odróżnić.',
+    whenDoctor: ['duszność lub świszczący oddech nawracają', 'kaszel z odkrztuszaniem trwa od miesięcy', 'palisz lub paliłeś(-aś), a wysiłek męczy cię coraz bardziej'],
+    redFlag: 'Ciężki napad duszności, w którym lek ratunkowy nie pomaga – dzwoń na 112.',
+    relatedOrgans: ['tchawica-i-oskrzela', 'pluca'],
+    reviewed: false,
+  },
+  {
+    slug: 'zgaga-czy-bol-serca',
+    title: 'Zgaga czy ból serca?',
+    a: 'Zgaga (refluks)',
+    b: 'Ból wieńcowy (serce)',
+    level: 'podstawy',
+    intro: 'Pieczenie za mostkiem może pochodzić z przełyku albo z serca. Różnice bywają podpowiedzią – ale nigdy nie są pewne. Przy wątpliwościach zawsze traktuj ból jak sercowy.',
+    rows: [
+      { label: 'Kiedy się pojawia', a: 'Po obfitym posiłku, przy pochylaniu się, w pozycji leżącej', b: 'Przy wysiłku, stresie, zimnie; czasem w spoczynku' },
+      { label: 'Charakter', a: 'Pieczenie wędrujące w górę, kwaśny posmak w ustach', b: 'Ucisk, gniecenie, ciężar w klatce' },
+      { label: 'Promieniowanie', a: 'Zwykle nie promieniuje', b: 'Do lewej ręki, szczęki, pleców, nadbrzusza' },
+      { label: 'Objawy dodatkowe', a: 'Odbijanie, chrypka, kaszel nocny', b: 'Duszność, zimne poty, nudności, osłabienie' },
+      { label: 'Co przynosi ulgę', a: 'Leki zobojętniające, pozycja siedząca', b: 'Odpoczynek – ale ból trwający kilka minut wymaga wezwania pomocy' },
+    ],
+    takeaway: 'Zawał serca, zwłaszcza u kobiet, osób starszych i chorujących na cukrzycę, może dawać nietypowe objawy podobne do niestrawności.',
+    whenDoctor: ['zgaga pojawia się częściej niż dwa razy w tygodniu', 'masz trudności z połykaniem lub chudniesz bez powodu', 'ból w klatce pojawia się przy wysiłku – nawet jeśli szybko mija'],
+    redFlag: 'Ból lub ucisk w klatce trwający dłużej niż kilka minut, z dusznością, potami lub promieniowaniem – dzwoń na 112.',
+    relatedOrgans: ['serce', 'zoladek'],
+    reviewed: false,
+  },
+  {
+    slug: 'alergia-czy-infekcja',
+    title: 'Katar: alergia czy infekcja?',
+    a: 'Alergia',
+    b: 'Infekcja',
+    level: 'podstawy',
+    intro: 'Katar, kichanie i drapanie w gardle mogą być objawem alergii albo przeziębienia. Odróżnienie ich pomaga dobrać właściwe postępowanie.',
+    rows: [
+      { label: 'Gorączka', a: 'Nie występuje', b: 'Może się pojawić' },
+      { label: 'Swędzenie oczu i nosa', a: 'Typowe', b: 'Rzadkie' },
+      { label: 'Wydzielina z nosa', a: 'Wodnista, przejrzysta', b: 'Na początku wodnista, potem gęstsza' },
+      { label: 'Jak długo trwa', a: 'Tak długo, jak trwa kontakt z alergenem – nawet tygodnie', b: 'Zwykle 7–10 dni' },
+      { label: 'Kiedy', a: 'Sezonowo (pyłki) lub w określonych miejscach (kurz, zwierzęta)', b: 'Częściej jesienią i zimą, po kontakcie z chorym' },
+    ],
+    takeaway: 'Nieleczona alergia na pyłki może z czasem sprzyjać rozwojowi astmy – warto ją zdiagnozować.',
+    whenDoctor: ['objawy wracają co roku o tej samej porze', 'pojawia się kaszel lub świszczący oddech', 'leki bez recepty nie pomagają'],
+    relatedOrgans: ['tchawica-i-oskrzela'],
+    reviewed: false,
+  },
+];
+
+export function getComparison(slug: string): Comparison | undefined {
+  return comparisons.find((c) => c.slug === slug);
+}
