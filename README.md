@@ -64,7 +64,7 @@ informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmie�
 
 - [ ] Tata czyta i poprawia **wszystkie** treści medyczne, potem `reviewed: true`
 - [ ] Potwierdzić numer PWZ (w `doctor.ts` jest numer z publicznych katalogów) → `pwzConfirmed: true`
-- [ ] Prawdziwe zdjęcie taty zamiast inicjałów (`app/lekarz/page.tsx`, `app/page.tsx`)
+- [x] Zdjęcie taty (z ZnanyLekarz, przycięte) – najlepiej podmienić na oryginał w wyższej rozdzielczości: `public/lekarz/arkadiusz-brodowski.jpg`
 - [ ] Kilka zdań o tacie w `doctor.ts` (`about`) i pełna nazwa szpitala w Piekarach Śląskich
 - [ ] Sprawdzić numery telefonów NFZ i godziny nocnej i świątecznej opieki
 - [ ] Nazwa strony (`lib/site.ts`, teraz „Oddech i Ciało”) i domena

@@ -1683,6 +1683,15 @@ p {
   position: relative;
 }
 
+.portrait.has-photo {
+  background: var(--night);
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
 .portrait small {
   position: absolute;
   bottom: 1rem;

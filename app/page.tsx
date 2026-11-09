@@ -3,6 +3,7 @@ import AtlasExplorer from '@/components/atlas/AtlasExplorer';
 import SearchBox from '@/components/SearchBox';
 import UrgencyScale from '@/components/UrgencyScale';
 import JsonLd from '@/components/JsonLd';
+import DoctorPortrait from '@/components/DoctorPortrait';
 import { kompas } from '@/lib/content/kompas';
 import { comparisons } from '@/lib/content/comparisons';
 import { posts } from '@/lib/content/posts';
@@ -167,10 +168,7 @@ export default function HomePage() {
 
       <section className="section band-dark">
         <div className="container doctor-hero" style={{ padding: 0 }}>
-          <div className="portrait" aria-hidden="true">
-            {doctor.firstName[0]}
-            {doctor.lastName[0]}
-          </div>
+          <DoctorPortrait />
           <div>
             <span className="eyebrow" style={{ color: 'var(--glow)' }}>
               O lekarzu

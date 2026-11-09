@@ -4,6 +4,7 @@ import { doctor, doctorFullName } from '@/lib/content/doctor';
 import { posts } from '@/lib/content/posts';
 import { site } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
+import DoctorPortrait from '@/components/DoctorPortrait';
 
 export const metadata: Metadata = {
   title: `${doctorFullName} – pulmonolog i internista`,
@@ -15,7 +16,6 @@ function mapsUrl(q: string) {
 }
 
 export default function DoctorPage() {
-  const initials = `${doctor.firstName[0]}${doctor.lastName[0]}`;
   return (
     <div className="container">
       <JsonLd
@@ -26,6 +26,7 @@ export default function DoctorPage() {
           medicalSpecialty: ['Pulmonary', 'InternalMedicine'],
           url: `${site.url}/lekarz`,
           sameAs: [doctor.bookingUrl],
+          ...(doctor.photo ? { image: `${site.url}${doctor.photo}` } : {}),
           address: doctor.places.map((p) => ({
             '@type': 'PostalAddress',
             streetAddress: p.street,
@@ -37,11 +38,7 @@ export default function DoctorPage() {
       />
 
       <section className="doctor-hero">
-        {/* TODO: zamień na prawdziwe zdjęcie taty, np. <Image src="/tata.jpg" ... /> */}
-        <div className="portrait" aria-hidden="true">
-          {initials}
-          <small>miejsce na zdjęcie</small>
-        </div>
+        <DoctorPortrait priority />
         <div>
           <span className="eyebrow">O lekarzu</span>
           <h1>

@@ -149,6 +149,8 @@ export interface Doctor {
   pwz: string;
   pwzConfirmed: boolean;
   bookingUrl: string;
+  /** zdjęcie w /public, np. '/lekarz/arkadiusz-brodowski.jpg' */
+  photo?: string;
   onlineConsultations: boolean;
   intro: string;
   about: string[];
