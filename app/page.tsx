@@ -4,11 +4,15 @@ import SearchBox from '@/components/SearchBox';
 import UrgencyScale from '@/components/UrgencyScale';
 import JsonLd from '@/components/JsonLd';
 import DoctorPortrait from '@/components/DoctorPortrait';
+import AirStrip from '@/components/AirStrip';
 import { kompas } from '@/lib/content/kompas';
 import { comparisons } from '@/lib/content/comparisons';
 import { posts } from '@/lib/content/posts';
 import { doctor, doctorFullName } from '@/lib/content/doctor';
 import { site } from '@/lib/site';
+
+// pasek jakości powietrza odświeża się co 30 minut
+export const revalidate = 1800;
 
 export default function HomePage() {
   const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
@@ -55,6 +59,7 @@ export default function HomePage() {
                   </Link>
                 ))}
               </div>
+              <AirStrip />
             </div>
           </>
         }
@@ -88,6 +93,37 @@ export default function HomePage() {
               <h3>Czym to się różni?</h3>
               <p>Kaszel suchy czy mokry, przeziębienie czy grypa, astma czy POChP – porównania obok siebie.</p>
               <span className="link-arrow">Zobacz porównania →</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section band-dark">
+        <div className="container cards-2" style={{ alignItems: 'center' }}>
+          <div>
+            <span className="eyebrow" style={{ color: 'var(--glow)' }}>
+              Śląsk i płuca
+            </span>
+            <h2>Czym dziś oddychasz?</h2>
+            <p className="muted" style={{ maxWidth: '52ch' }}>
+              Jakość powietrza w Katowicach, Sosnowcu, Będzinie i Piekarach Śląskich na żywo, z oficjalnych stacji GIOŚ –
+              i konkretna rada pulmonologa: kiedy ograniczyć wysiłek, a kiedy śmiało wyjść na spacer.
+            </p>
+            <Link href="/powietrze" className="btn btn-primary">
+              Sprawdź powietrze
+            </Link>
+          </div>
+          <div>
+            <span className="eyebrow" style={{ color: 'var(--glow)' }}>
+              Trener oddechu
+            </span>
+            <h2>Oddychaj w rytmie płuc</h2>
+            <p className="muted" style={{ maxWidth: '52ch' }}>
+              Animowane płuca prowadzą Cię przez ćwiczenie: oddech przeponowy, oddech przez zasznurowane usta przy POChP
+              i spokojny oddech na stres.
+            </p>
+            <Link href="/oddech" className="btn btn-light">
+              Zacznij ćwiczenie
             </Link>
           </div>
         </div>
