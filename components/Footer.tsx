@@ -26,6 +26,12 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/powietrze">Jakość powietrza</Link>
+            </li>
+            <li>
+              <Link href="/oddech">Trener oddechu</Link>
+            </li>
+            <li>
               <Link href="/specjalisci">Specjaliści</Link>
             </li>
             <li>

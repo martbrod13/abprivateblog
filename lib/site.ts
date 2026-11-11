@@ -9,11 +9,10 @@ export const site = {
 
 export const nav = [
   { href: '/do-kogo', label: 'Do kogo z tym?' },
+  { href: '/pierwsza-pomoc', label: 'Pierwsza pomoc' },
   { href: '/kompas', label: 'Kompas' },
   { href: '/atlas', label: 'Atlas ciała' },
   { href: '/czym-sie-rozni', label: 'Porównania' },
   { href: '/z-gabinetu', label: 'Z gabinetu' },
-  { href: '/powietrze', label: 'Powietrze' },
-  { href: '/oddech', label: 'Oddech' },
   { href: '/lekarz', label: 'O lekarzu' },
 ];

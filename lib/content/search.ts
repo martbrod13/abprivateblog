@@ -5,8 +5,9 @@ import { posts } from './posts';
 import { symptoms } from './symptoms';
 import { specialists } from './specialists';
 import { glossary } from './glossary';
+import { firstAid } from './firstaid';
 
-export type SearchKind = 'Słownik' | 'Do kogo z tym?' | 'Specjalista' | 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
+export type SearchKind = 'Pierwsza pomoc' | 'Słownik' | 'Do kogo z tym?' | 'Specjalista' | 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
 
 export interface SearchItem {
   title: string;
@@ -28,6 +29,14 @@ export function normalize(input: string): string {
 
 export function buildSearchIndex(): SearchItem[] {
   const items: SearchItem[] = [];
+  for (const a of firstAid) {
+    items.push({
+      title: `${a.title} – pierwsza pomoc`,
+      href: `/pierwsza-pomoc/${a.slug}`,
+      kind: 'Pierwsza pomoc',
+      text: normalize([a.title, a.short, a.hook, ...a.recognize, 'pierwsza pomoc ratunek co robić'].join(' ')),
+    });
+  }
   for (const s of symptoms) {
     items.push({
       title: s.name,
