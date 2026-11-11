@@ -26,6 +26,12 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/specjalisci">Specjaliści</Link>
+            </li>
+            <li>
+              <Link href="/sciezka-pacjenta">Ścieżka pacjenta (NFZ)</Link>
+            </li>
+            <li>
               <Link href="/inhalatory">Jak używać inhalatora</Link>
             </li>
             <li>

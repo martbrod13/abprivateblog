@@ -29,7 +29,11 @@ Sprawdzenie typów: `npm run typecheck`.
 
 | Adres | Co to jest |
 | --- | --- |
-| `/` | Hero z obracającym się modelem 3D, wyszukiwarką „Co się dzieje?” i siatką narządów |
+| `/` | Hero „Co Ci dolega? Powiem Ci, do kogo iść” z wyszukiwarką, modelem 3D i siatką narządów |
+| `/do-kogo` | **Główny dział:** mapa ciała + wyszukiwarka objawów → karta: sygnały alarmowe, pierwszy krok, specjaliści, skierowanie, badania, o co zapyta lekarz |
+| `/do-kogo/[objaw]` | Karta objawu (27 objawów) z linkiem do Teczki, Kompasu, Atlasu i przyciskiem „Wyślij bliskiemu” |
+| `/specjalisci` | Karty 22 specjalistów: z czym iść, jak wygląda wizyta, badania, skierowanie na NFZ |
+| `/sciezka-pacjenta` | Jak dostać się do lekarza na NFZ: POZ, e-skierowanie, kolejki, bez skierowania, prywatnie |
 | `/atlas` | Atlas ciała – model 3D z przełącznikiem układów i panelem narządu |
 | `/atlas/[narząd]` | Pełny artykuł: tryby „Jak to działa?” i „Coś mi dolega” |
 | `/kompas` | Kompas „Jak pilne to jest?” – pytania prowadzące do koloru pilności |
@@ -60,6 +64,8 @@ Wszystko jest w `lib/content`:
 - `doctor.ts` – dane taty i adresy
 - `breathing.ts` – ćwiczenia w Trenerze oddechu
 - `inhalers.ts` – instrukcje inhalatorów
+- `symptoms.ts` – objawy w dziale „Do kogo z tym?” (regiony ciała, specjaliści, pytania lekarza)
+- `specialists.ts` – karty specjalistów i informacja o skierowaniu na NFZ
 - `../air.ts` – miasta i rady do jakości powietrza (dane pobierane z API GIOŚ, cache 30 min)
 
 Każda treść medyczna ma pole `reviewed: false`. Dopóki tata jej nie sprawdzi, strona pokazuje czytelnikowi
@@ -72,6 +78,8 @@ informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmie�
 - [ ] Potwierdzić numer PWZ (w `doctor.ts` jest numer z publicznych katalogów) → `pwzConfirmed: true`
 - [x] Zdjęcie taty (z ZnanyLekarz, przycięte) – najlepiej podmienić na oryginał w wyższej rozdzielczości: `public/lekarz/arkadiusz-brodowski.jpg`
 - [ ] Kilka zdań o tacie w `doctor.ts` (`about`) i pełna nazwa szpitala w Piekarach Śląskich
+- [ ] Tata sprawdza **dział „Do kogo z tym?”** (`symptoms.ts`, `specialists.ts`) – to serce strony, warto go przejrzeć jako pierwszy
+- [ ] Sprawdzić aktualność zasad NFZ na stronie Ścieżka pacjenta
 - [ ] Tata sprawdza rady przy jakości powietrza (`lib/air.ts`) ćwiczenia oddechowe (`lib/content/breathing.ts`) i instrukcje inhalatorów (`lib/content/inhalers.ts`)
 - [ ] Po publikacji sprawdzić, czy API GIOŚ odpowiada z serwera (np. Vercel) – jeśli nie, strona pokaże link do powietrze.gios.gov.pl
 - [ ] Sprawdzić numery telefonów NFZ i godziny nocnej i świątecznej opieki

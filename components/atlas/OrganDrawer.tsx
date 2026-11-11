@@ -5,6 +5,8 @@ import { useEffect, useRef } from 'react';
 import type { Organ } from '@/lib/content/types';
 import { getOrgan } from '@/lib/content/organs';
 import { systems } from '@/lib/content/systems';
+import { symptoms } from '@/lib/content/symptoms';
+import { getSpecialist } from '@/lib/content/specialists';
 import OrganIcon from './OrganIcon';
 import ReviewNote from '@/components/ReviewNote';
 
@@ -39,6 +41,7 @@ export default function OrganDrawer({ organ, onClose, onSelect, side = 'right' }
   }, [organ.slug]);
 
   const organSystems = systems.filter((s) => organ.systems.includes(s.id));
+  const organSymptoms = symptoms.filter((s) => s.organs?.includes(organ.slug));
 
   return (
     <>
@@ -124,6 +127,34 @@ export default function OrganDrawer({ organ, onClose, onSelect, side = 'right' }
               <li key={r}>{r}</li>
             ))}
           </ul>
+        </section>
+
+        <section>
+          <h4>🩺 Do kogo z tym?</h4>
+          <p style={{ marginBottom: '0.6rem' }}>{organ.trouble.firstStep}</p>
+          <div className="specialists">
+            {organ.trouble.specialists.map((name) => {
+              const sp = getSpecialist(name);
+              return sp ? (
+                <Link key={name} className="chip" href={`/specjalisci/${sp.slug}`}>
+                  {name}
+                </Link>
+              ) : (
+                <span key={name} className="chip">
+                  {name}
+                </span>
+              );
+            })}
+          </div>
+          {organSymptoms.length > 0 && (
+            <ul style={{ marginTop: '0.8rem' }}>
+              {organSymptoms.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/do-kogo/${s.slug}`}>{s.name} – do kogo iść?</Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
 
         <div className="drawer-actions">

@@ -5,7 +5,7 @@ import UrgencyScale from '@/components/UrgencyScale';
 import JsonLd from '@/components/JsonLd';
 import DoctorPortrait from '@/components/DoctorPortrait';
 import AirStrip from '@/components/AirStrip';
-import { kompas } from '@/lib/content/kompas';
+import { symptoms, regions } from '@/lib/content/symptoms';
 import { comparisons } from '@/lib/content/comparisons';
 import { posts } from '@/lib/content/posts';
 import { doctor, doctorFullName } from '@/lib/content/doctor';
@@ -39,13 +39,13 @@ export default function HomePage() {
               {doctorFullName} · {doctor.specialties.join(' i ').toLowerCase()}
             </span>
             <h1>
-              Zrozum swoje ciało.
+              Co Ci dolega?
               <br />
-              Wiedz, <em>gdzie iść</em>.
+              Powiem Ci, <em>do kogo iść</em>.
             </h1>
             <p className="lead">
-              Obróć model, kliknij narząd i dowiedz się, jak działa. A gdy coś się dzieje – sprawdź, jak pilne to jest
-              i do kogo się zgłosić.
+              Wpisz objaw albo wybierz go poniżej – dowiesz się, od kogo zacząć, którzy specjaliści się tym zajmują i
+              jak przygotować się do wizyty. Obok możesz obrócić model ciała i zobaczyć, jak działają narządy.
             </p>
             <div className="hero-search">
               <p className="eyebrow" style={{ display: 'block', marginBottom: '0.6rem' }}>
@@ -53,11 +53,17 @@ export default function HomePage() {
               </p>
               <SearchBox />
               <div className="hero-tiles">
-                {kompas.slice(0, 6).map((k) => (
-                  <Link key={k.slug} href={`/kompas?sytuacja=${k.slug}`} className="tile-link">
-                    <span aria-hidden="true">{k.icon}</span> {k.title}
-                  </Link>
-                ))}
+                {['kaszel', 'dusznosc', 'bol-w-klatce', 'bol-brzucha', 'bol-glowy', 'chrapanie-bezdechy'].map((slug) => {
+                  const s = symptoms.find((x) => x.slug === slug);
+                  return s ? (
+                    <Link key={slug} href={`/do-kogo/${slug}`} className="tile-link">
+                      {s.name}
+                    </Link>
+                  ) : null;
+                })}
+                <Link href="/do-kogo" className="tile-link" style={{ fontWeight: 700 }}>
+                  Wszystkie objawy →
+                </Link>
               </div>
               <AirStrip />
             </div>
@@ -66,6 +72,37 @@ export default function HomePage() {
         gridTitle="Ciało od środka"
         gridLead="Kliknij narząd – rozwiną się najważniejsze informacje: co robi, z czym współpracuje, jak o niego dbać i kiedy nie czekać z wizytą."
       />
+
+      <section className="section band">
+        <div className="container home-dokogo">
+          <div>
+            <span className="eyebrow">Do kogo z tym?</span>
+            <h2>Gdzie boli? Zacznij od miejsca</h2>
+            <p className="muted" style={{ maxWidth: '52ch' }}>
+              Wybierz część ciała, a zobaczysz objawy z tej okolicy – z pierwszym krokiem, właściwymi specjalistami,
+              informacją o skierowaniu i pytaniami, które zada lekarz.
+            </p>
+            <div className="tag-row" style={{ gap: '0.6rem' }}>
+              <Link href="/do-kogo" className="btn btn-primary">
+                Otwórz przewodnik
+              </Link>
+              <Link href="/specjalisci" className="btn btn-ghost">
+                Kim jest który specjalista?
+              </Link>
+              <Link href="/sciezka-pacjenta" className="btn btn-ghost">
+                Jak działa NFZ
+              </Link>
+            </div>
+          </div>
+          <div className="region-links">
+            {regions.map((r) => (
+              <Link key={r.id} href={`/do-kogo?obszar=${r.id}`}>
+                <span aria-hidden="true">{r.icon}</span> {r.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">
@@ -82,11 +119,11 @@ export default function HomePage() {
               <p>Kilka pytań i wiesz, czy dzwonić na 112, jechać na SOR, iść do lekarza rodzinnego czy zostać w domu.</p>
               <span className="link-arrow">Otwórz Kompas →</span>
             </Link>
-            <Link href="/atlas" className="card pillar">
+            <Link href="/do-kogo" className="card pillar">
               <span className="pillar-num">02</span>
               <h3>Do kogo z tym?</h3>
-              <p>Przy każdym narządzie tryb „Coś mi dolega”: pierwszy krok, właściwi specjaliści i sygnały alarmowe.</p>
-              <span className="link-arrow">Otwórz Atlas →</span>
+              <p>Od objawu do właściwego lekarza: pierwszy krok, specjaliści, skierowanie i pytania, które padną na wizycie.</p>
+              <span className="link-arrow">Otwórz przewodnik →</span>
             </Link>
             <Link href="/czym-sie-rozni" className="card pillar">
               <span className="pillar-num">03</span>
