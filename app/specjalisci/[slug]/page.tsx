@@ -7,6 +7,7 @@ import { getOrgan } from '@/lib/content/organs';
 import { doctor } from '@/lib/content/doctor';
 import ReviewNote, { ReviewedBadge } from '@/components/ReviewNote';
 import OrganIcon from '@/components/atlas/OrganIcon';
+import ReadAloud from '@/components/ReadAloud';
 
 type Params = { slug: string };
 
@@ -33,7 +34,7 @@ export default async function SpecialistPage({ params }: { params: Promise<Param
   const isDad = s.slug === 'pulmonolog' || s.slug === 'internista';
 
   return (
-    <article className="container">
+    <article className="container" id="czytaj">
       <header className="page-head narrow">
         <nav className="breadcrumbs" aria-label="Okruszki">
           <Link href="/do-kogo">Do kogo z tym?</Link> / <Link href="/specjalisci">Specjaliści</Link> / {s.name}
@@ -50,6 +51,7 @@ export default async function SpecialistPage({ params }: { params: Promise<Param
           {s.referralNote && <span className="muted" style={{ fontSize: '0.9rem' }}>{s.referralNote}</span>}
         </div>
         {s.reviewed ? <ReviewedBadge /> : <ReviewNote />}
+        <ReadAloud targetId="czytaj" />
       </header>
 
       <div className="article-grid">

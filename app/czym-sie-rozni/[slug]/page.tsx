@@ -5,6 +5,7 @@ import { comparisons, getComparison } from '@/lib/content/comparisons';
 import { getOrgan } from '@/lib/content/organs';
 import ReviewNote, { ReviewedBadge } from '@/components/ReviewNote';
 import OrganIcon from '@/components/atlas/OrganIcon';
+import ReadAloud from '@/components/ReadAloud';
 
 type Params = { slug: string };
 
@@ -27,7 +28,7 @@ export default async function ComparisonPage({ params }: { params: Promise<Param
   if (!c) notFound();
 
   return (
-    <article className="container">
+    <article className="container" id="czytaj">
       <header className="page-head narrow">
         <nav className="breadcrumbs" aria-label="Okruszki">
           <Link href="/czym-sie-rozni">Czym to się różni?</Link> / {c.title}
@@ -36,6 +37,7 @@ export default async function ComparisonPage({ params }: { params: Promise<Param
         <h1 style={{ marginTop: '0.8rem' }}>{c.title}</h1>
         <p className="lead">{c.intro}</p>
         {c.reviewed ? <ReviewedBadge /> : <ReviewNote />}
+        <ReadAloud targetId="czytaj" />
       </header>
 
       <div className="compare-table" role="table" aria-label={c.title}>
@@ -49,7 +51,7 @@ export default async function ComparisonPage({ params }: { params: Promise<Param
           </div>
         </div>
         {c.rows.map((r) => (
-          <div className="compare-row" role="row" key={r.label}>
+          <div className="compare-row" role="row" key={r.label} data-read-text={`${r.label}. ${c.a}: ${r.a}. ${c.b}: ${r.b}.`}>
             <div className="label" role="rowheader">
               {r.label}
             </div>

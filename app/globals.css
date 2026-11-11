@@ -3248,3 +3248,40 @@ details.deep > div {
   align-items: center;
   margin-bottom: 1rem;
 }
+
+/* ---------- przeczytaj mi ---------- */
+
+.read-aloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.read-btn {
+  padding: 0.55rem 1rem;
+  font-size: 0.92rem;
+}
+
+.read-rate select {
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
