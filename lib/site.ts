@@ -12,6 +12,7 @@ export const nav = [
   { href: '/atlas', label: 'Atlas ciała' },
   { href: '/czym-sie-rozni', label: 'Czym to się różni?' },
   { href: '/z-gabinetu', label: 'Z gabinetu' },
-  { href: '/teczka', label: 'Teczka na wizytę' },
+  { href: '/powietrze', label: 'Powietrze' },
+  { href: '/oddech', label: 'Trener oddechu' },
   { href: '/lekarz', label: 'O lekarzu' },
 ];

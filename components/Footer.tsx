@@ -26,6 +26,12 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/inhalatory">Jak używać inhalatora</Link>
+            </li>
+            <li>
+              <Link href="/teczka">Teczka na wizytę</Link>
+            </li>
+            <li>
               <Link href="/informacje">Informacje prawne i prywatność</Link>
             </li>
           </ul>

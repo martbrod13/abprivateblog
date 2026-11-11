@@ -129,6 +129,8 @@ export interface Post {
   /** Ścieżka do nagrania audio w /public/audio – opcjonalnie */
   audio?: string;
   relatedOrgans?: string[];
+  /** link do narzędzia na stronie, np. instrukcji inhalatorów */
+  tool?: { href: string; label: string; text: string };
   reviewed: boolean;
 }
 
@@ -149,6 +151,8 @@ export interface Doctor {
   pwz: string;
   pwzConfirmed: boolean;
   bookingUrl: string;
+  /** zdjęcie w /public, np. '/lekarz/arkadiusz-brodowski.jpg' */
+  photo?: string;
   onlineConsultations: boolean;
   intro: string;
   about: string[];

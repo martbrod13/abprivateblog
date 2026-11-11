@@ -12,6 +12,8 @@ export const doctor: Doctor = {
   pwz: '1195445',
   pwzConfirmed: false,
   bookingUrl: 'https://www.znanylekarz.pl/profil/arkadiusz-brodowski',
+  // Zdjęcie z profilu ZnanyLekarz (przycięte). Najlepiej podmienić na oryginalny plik od taty w wyższej rozdzielczości.
+  photo: '/lekarz/arkadiusz-brodowski.jpg',
   onlineConsultations: true,
   intro:
     'Zajmuję się chorobami płuc i chorobami wewnętrznymi. Na tej stronie tłumaczę, jak działa nasz organizm i podpowiadam, gdzie szukać pomocy, gdy coś się dzieje.',

@@ -3,7 +3,7 @@ import { kompas } from './kompas';
 import { comparisons } from './comparisons';
 import { posts } from './posts';
 
-export type SearchKind = 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu';
+export type SearchKind = 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
 
 export interface SearchItem {
   title: string;
@@ -57,6 +57,12 @@ export function buildSearchIndex(): SearchItem[] {
       text: normalize([p.title, p.question, ...p.tags].join(' ')),
     });
   }
+  items.push(
+    { title: 'Jakość powietrza dziś', href: '/powietrze', kind: 'Narzędzie', text: normalize('smog powietrze pył pm10 pm2.5 zanieczyszczenie jakość powietrza') },
+    { title: 'Trener oddechu', href: '/oddech', kind: 'Narzędzie', text: normalize('ćwiczenia oddechowe oddech przepona pochp stres trener oddechu') },
+    { title: 'Jak używać inhalatora', href: '/inhalatory', kind: 'Narzędzie', text: normalize('inhalator inhalatory aerozol proszkowy kapsułki spejser komora astma pochp technika wziewny') },
+    { title: 'Teczka na wizytę', href: '/teczka', kind: 'Narzędzie', text: normalize('wizyta przygotowanie leki pytania paczkolata palenie teczka') },
+  );
   return items;
 }
 

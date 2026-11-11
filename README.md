@@ -36,6 +36,9 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/czym-sie-rozni` | Porównania obok siebie (kaszel suchy czy mokry, astma czy POChP…) |
 | `/z-gabinetu` | Wpisy „Pacjent pyta” z wersją w 30 sekund i miejscem na nagranie audio |
 | `/teczka` | Teczka na wizytę z kalkulatorem paczkolat – do druku, nic nie jest wysyłane |
+| `/powietrze` | Jakość powietrza na żywo (GIOŚ) w miastach, gdzie przyjmuje tata, z radami pulmonologa |
+| `/oddech` | Trener oddechu – animowane płuca, 3 ćwiczenia, dźwięk i wibracje |
+| `/inhalatory` | Instrukcja 6 typów inhalatorów: kroki, częste błędy, wzorzec wdechu, ćwiczenie tempa, test techniki |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
 
@@ -55,6 +58,9 @@ Wszystko jest w `lib/content`:
 - `comparisons.ts` – porównania
 - `posts.ts` – wpisy „Z gabinetu”
 - `doctor.ts` – dane taty i adresy
+- `breathing.ts` – ćwiczenia w Trenerze oddechu
+- `inhalers.ts` – instrukcje inhalatorów
+- `../air.ts` – miasta i rady do jakości powietrza (dane pobierane z API GIOŚ, cache 30 min)
 
 Każda treść medyczna ma pole `reviewed: false`. Dopóki tata jej nie sprawdzi, strona pokazuje czytelnikowi
 informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmień na `reviewed: true` – pojawi się
@@ -64,8 +70,10 @@ informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmie�
 
 - [ ] Tata czyta i poprawia **wszystkie** treści medyczne, potem `reviewed: true`
 - [ ] Potwierdzić numer PWZ (w `doctor.ts` jest numer z publicznych katalogów) → `pwzConfirmed: true`
-- [ ] Prawdziwe zdjęcie taty zamiast inicjałów (`app/lekarz/page.tsx`, `app/page.tsx`)
+- [x] Zdjęcie taty (z ZnanyLekarz, przycięte) – najlepiej podmienić na oryginał w wyższej rozdzielczości: `public/lekarz/arkadiusz-brodowski.jpg`
 - [ ] Kilka zdań o tacie w `doctor.ts` (`about`) i pełna nazwa szpitala w Piekarach Śląskich
+- [ ] Tata sprawdza rady przy jakości powietrza (`lib/air.ts`) ćwiczenia oddechowe (`lib/content/breathing.ts`) i instrukcje inhalatorów (`lib/content/inhalers.ts`)
+- [ ] Po publikacji sprawdzić, czy API GIOŚ odpowiada z serwera (np. Vercel) – jeśli nie, strona pokaże link do powietrze.gios.gov.pl
 - [ ] Sprawdzić numery telefonów NFZ i godziny nocnej i świątecznej opieki
 - [ ] Nazwa strony (`lib/site.ts`, teraz „Oddech i Ciało”) i domena
 - [ ] Ustawić `NEXT_PUBLIC_SITE_URL` (np. w Vercel) na docelowy adres
