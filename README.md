@@ -43,6 +43,7 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/powietrze` | Jakość powietrza na żywo (GIOŚ) w miastach, gdzie przyjmuje tata, z radami pulmonologa |
 | `/oddech` | Trener oddechu – animowane płuca, 3 ćwiczenia, dźwięk i wibracje |
 | `/inhalatory` | Instrukcja 6 typów inhalatorów: kroki, częste błędy, wzorzec wdechu, ćwiczenie tempa, test techniki |
+| `/palenie` | Palenie i płuca: test „Czy zrobić spirometrię?”, licznik po rzuceniu palenia (oś czasu WHO, zaoszczędzone pieniądze), gdzie szukać pomocy |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
 
@@ -64,6 +65,7 @@ Wszystko jest w `lib/content`:
 - `doctor.ts` – dane taty i adresy
 - `breathing.ts` – ćwiczenia w Trenerze oddechu
 - `inhalers.ts` – instrukcje inhalatorów
+- `smoking.ts` – oś czasu po rzuceniu palenia, pytania testu spirometrii, pomoc dla palących
 - `symptoms.ts` – objawy w dziale „Do kogo z tym?” (regiony ciała, specjaliści, pytania lekarza)
 - `specialists.ts` – karty specjalistów i informacja o skierowaniu na NFZ
 - `../air.ts` – miasta i rady do jakości powietrza (dane pobierane z API GIOŚ, cache 30 min)

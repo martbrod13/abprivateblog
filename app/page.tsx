@@ -177,6 +177,15 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
+        <div className="container" style={{ marginTop: '2rem' }}>
+          <Link href="/palenie" className="air-strip" style={{ marginTop: 0 }}>
+            <span aria-hidden="true">🚭</span>
+            <span>
+              <strong>Palenie i płuca:</strong> czy zrobić spirometrię? Licznik po rzuceniu palenia i bezpłatna pomoc
+            </span>
+            <span className="air-strip-more">Sprawdź →</span>
+          </Link>
+        </div>
       </section>
 
       <section className="section band">
