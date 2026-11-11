@@ -133,6 +133,17 @@ export default async function SpecialistPage({ params }: { params: Promise<Param
               </ul>
             </div>
           )}
+          {s.slug === 'pulmonolog' && (
+            <div className="card">
+              <h3 style={{ fontSize: '1.1rem' }}>Nie rozumiesz opisu RTG lub TK?</h3>
+              <p className="muted" style={{ fontSize: '0.95rem' }}>
+                Wklej fragment opisu – wyjaśnimy trudne słowa.
+              </p>
+              <Link className="btn btn-ghost" href="/slownik">
+                Otwórz słownik
+              </Link>
+            </div>
+          )}
           <div className="card">
             <h3 style={{ fontSize: '1.1rem' }}>Przed wizytą</h3>
             <p className="muted" style={{ fontSize: '0.95rem' }}>

@@ -8,7 +8,7 @@ import { specialists } from '@/lib/content/specialists';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, '');
-  const staticPaths = ['', '/kompas', '/atlas', '/czym-sie-rozni', '/z-gabinetu', '/teczka', '/lekarz', '/informacje', '/powietrze', '/oddech', '/inhalatory', '/do-kogo', '/specjalisci', '/sciezka-pacjenta', '/palenie'];
+  const staticPaths = ['', '/kompas', '/atlas', '/czym-sie-rozni', '/z-gabinetu', '/teczka', '/lekarz', '/informacje', '/powietrze', '/oddech', '/inhalatory', '/do-kogo', '/specjalisci', '/sciezka-pacjenta', '/palenie', '/slownik'];
   return [
     ...staticPaths.map((p) => ({ url: `${base}${p}` })),
     ...organs.map((o) => ({ url: `${base}/atlas/${o.slug}` })),

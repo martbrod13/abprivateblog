@@ -44,6 +44,7 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/oddech` | Trener oddechu – animowane płuca, 3 ćwiczenia, dźwięk i wibracje |
 | `/inhalatory` | Instrukcja 6 typów inhalatorów: kroki, częste błędy, wzorzec wdechu, ćwiczenie tempa, test techniki |
 | `/palenie` | Palenie i płuca: test „Czy zrobić spirometrię?”, licznik po rzuceniu palenia (oś czasu WHO, zaoszczędzone pieniądze), gdzie szukać pomocy |
+| `/slownik` | Słownik „Co znaczy w moim opisie?”: wklej opis RTG/TK lub spirometrii → podświetlone terminy z wyjaśnieniami (34 terminy); tekst nie opuszcza przeglądarki |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
 
@@ -65,6 +66,7 @@ Wszystko jest w `lib/content`:
 - `doctor.ts` – dane taty i adresy
 - `breathing.ts` – ćwiczenia w Trenerze oddechu
 - `inhalers.ts` – instrukcje inhalatorów
+- `glossary.ts` – terminy słownika (wzorce `match` służą do wyszukiwania słów we wklejonym opisie)
 - `smoking.ts` – oś czasu po rzuceniu palenia, pytania testu spirometrii, pomoc dla palących
 - `symptoms.ts` – objawy w dziale „Do kogo z tym?” (regiony ciała, specjaliści, pytania lekarza)
 - `specialists.ts` – karty specjalistów i informacja o skierowaniu na NFZ
