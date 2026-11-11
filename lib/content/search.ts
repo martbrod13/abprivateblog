@@ -4,8 +4,9 @@ import { comparisons } from './comparisons';
 import { posts } from './posts';
 import { symptoms } from './symptoms';
 import { specialists } from './specialists';
+import { glossary } from './glossary';
 
-export type SearchKind = 'Do kogo z tym?' | 'Specjalista' | 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
+export type SearchKind = 'Słownik' | 'Do kogo z tym?' | 'Specjalista' | 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
 
 export interface SearchItem {
   title: string;
@@ -49,6 +50,14 @@ export function buildSearchIndex(): SearchItem[] {
       href: `/kompas?sytuacja=${s.slug}`,
       kind: 'Kompas',
       text: normalize([s.title, ...s.keywords].join(' ')),
+    });
+  }
+  for (const t of glossary) {
+    items.push({
+      title: t.term,
+      href: `/slownik#${t.slug}`,
+      kind: 'Słownik',
+      text: normalize([t.term, t.plain, 'opis rtg tomografia wynik'].join(' ')),
     });
   }
   for (const o of organs) {

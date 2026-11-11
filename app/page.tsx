@@ -93,6 +93,13 @@ export default function HomePage() {
                 Jak działa NFZ
               </Link>
             </div>
+            <Link href="/slownik" className="air-strip">
+              <span aria-hidden="true">📄</span>
+              <span>
+                <strong>Odebrałeś wynik RTG lub TK?</strong> Wklej opis – wyjaśnimy trudne słowa
+              </span>
+              <span className="air-strip-more">Słownik →</span>
+            </Link>
           </div>
           <div className="region-links">
             {regions.map((r) => (

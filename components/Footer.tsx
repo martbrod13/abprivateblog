@@ -38,6 +38,9 @@ export default function Footer() {
               <Link href="/palenie">Palenie i płuca</Link>
             </li>
             <li>
+              <Link href="/slownik">Słownik: co znaczy w moim opisie?</Link>
+            </li>
+            <li>
               <Link href="/teczka">Teczka na wizytę</Link>
             </li>
             <li>

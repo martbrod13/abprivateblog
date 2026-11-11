@@ -3136,3 +3136,115 @@ details.deep > div {
   height: 100%;
   background: var(--accent);
 }
+
+/* ---------- słownik ---------- */
+
+.paste-area {
+  width: 100%;
+  min-height: 160px;
+  font: inherit;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+  margin-top: 0.5rem;
+}
+
+.paste-area:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.glossary-result {
+  margin-top: 1.5rem;
+}
+
+.pasted {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.pasted mark {
+  background: none;
+  padding: 0;
+}
+
+.pasted mark button {
+  font: inherit;
+  border: none;
+  background: var(--yellow-soft);
+  border-bottom: 2px solid var(--yellow);
+  border-radius: 4px;
+  padding: 0.05rem 0.2rem;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.pasted mark button:hover {
+  background: #f6e3a3;
+}
+
+.term-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.term-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  scroll-margin-top: 110px;
+}
+
+.term-card.is-open {
+  border-color: var(--accent);
+}
+
+.term-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.term-head span:last-child {
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.term-body {
+  padding: 0 1.15rem 1.1rem;
+}
+
+.term-body p {
+  color: var(--ink-soft);
+}
+
+.term-ask {
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
