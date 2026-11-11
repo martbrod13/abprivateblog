@@ -45,6 +45,9 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/inhalatory` | Instrukcja 6 typów inhalatorów: kroki, częste błędy, wzorzec wdechu, ćwiczenie tempa, test techniki |
 | `/palenie` | Palenie i płuca: test „Czy zrobić spirometrię?”, licznik po rzuceniu palenia (oś czasu WHO, zaoszczędzone pieniądze), gdzie szukać pomocy |
 | `/slownik` | Słownik „Co znaczy w moim opisie?”: wklej opis RTG/TK lub spirometrii → podświetlone terminy z wyjaśnieniami (34 terminy); tekst nie opuszcza przeglądarki |
+| `/pierwsza-pomoc` | Pierwsza pomoc: 13 sytuacji z hasłami do zapamiętania (np. „5 + 5”, „UDAR”, „Woda przez 20 minut”), metronom RKO, quiz „Co robisz?” |
+| `/pierwsza-pomoc/[sytuacja]` | Karta z krokami, „czego nie robić” i **trybem awaryjnym** (duże kroki, czytanie na głos, ekran nie gaśnie, stały przycisk 112) |
+| `/pierwsza-pomoc/sciagawka` | Wszystkie hasła na jednej kartce do druku |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
 
@@ -71,6 +74,7 @@ Wszystko jest w `lib/content`:
 - `doctor.ts` – dane taty i adresy
 - `breathing.ts` – ćwiczenia w Trenerze oddechu
 - `inhalers.ts` – instrukcje inhalatorów
+- `firstaid.ts` – sytuacje pierwszej pomocy (wg ERC 2021) i pytania quizu
 - `glossary.ts` – terminy słownika (wzorce `match` służą do wyszukiwania słów we wklejonym opisie)
 - `smoking.ts` – oś czasu po rzuceniu palenia, pytania testu spirometrii, pomoc dla palących
 - `symptoms.ts` – objawy w dziale „Do kogo z tym?” (regiony ciała, specjaliści, pytania lekarza)
@@ -87,6 +91,7 @@ informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmie�
 - [ ] Potwierdzić numer PWZ (w `doctor.ts` jest numer z publicznych katalogów) → `pwzConfirmed: true`
 - [x] Zdjęcie taty (z ZnanyLekarz, przycięte) – najlepiej podmienić na oryginał w wyższej rozdzielczości: `public/lekarz/arkadiusz-brodowski.jpg`
 - [ ] Kilka zdań o tacie w `doctor.ts` (`about`) i pełna nazwa szpitala w Piekarach Śląskich
+- [ ] Tata sprawdza **pierwszą pomoc** (`firstaid.ts`) – tu każdy szczegół musi być zgodny z aktualnymi wytycznymi
 - [ ] Tata sprawdza **dział „Do kogo z tym?”** (`symptoms.ts`, `specialists.ts`) – to serce strony, warto go przejrzeć jako pierwszy
 - [ ] Sprawdzić aktualność zasad NFZ na stronie Ścieżka pacjenta
 - [ ] Tata sprawdza rady przy jakości powietrza (`lib/air.ts`) ćwiczenia oddechowe (`lib/content/breathing.ts`) i instrukcje inhalatorów (`lib/content/inhalers.ts`)

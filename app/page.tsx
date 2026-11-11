@@ -6,6 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import DoctorPortrait from '@/components/DoctorPortrait';
 import AirStrip from '@/components/AirStrip';
 import { symptoms, regions } from '@/lib/content/symptoms';
+import { firstAid } from '@/lib/content/firstaid';
 import { comparisons } from '@/lib/content/comparisons';
 import { posts } from '@/lib/content/posts';
 import { doctor, doctorFullName } from '@/lib/content/doctor';
@@ -112,6 +113,37 @@ export default function HomePage() {
       </section>
 
       <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow" style={{ color: 'var(--red)' }}>
+                Pierwsza pomoc
+              </span>
+              <h2 style={{ margin: 0 }}>Nie bój się pomóc. Zapamiętaj hasło.</h2>
+            </div>
+            <Link href="/pierwsza-pomoc" className="btn btn-primary" style={{ background: 'var(--red)' }}>
+              Wszystkie sytuacje i quiz
+            </Link>
+          </div>
+          <div className="aid-grid">
+            {firstAid
+              .filter((a) => ['nie-oddycha', 'zadlawienie', 'udar', 'oparzenie', 'napad-astmy', 'jak-dzwonic-112'].includes(a.slug))
+              .map((a) => (
+                <Link key={a.slug} href={`/pierwsza-pomoc/${a.slug}`} className="aid-card" style={{ borderTopColor: a.color }}>
+                  <span className="aid-icon" aria-hidden="true">
+                    {a.icon}
+                  </span>
+                  <strong>{a.title}</strong>
+                  <span className="aid-hook" style={{ color: a.color }}>
+                    {a.hook}
+                  </span>
+                </Link>
+              ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band">
         <div className="container">
           <div className="section-head">
             <div>
