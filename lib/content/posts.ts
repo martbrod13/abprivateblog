@@ -127,6 +127,11 @@ export const posts: Post[] = [
     ],
     redFlags: ['duszność, w której lek ratunkowy nie pomaga – dzwoń na 112'],
     relatedOrgans: ['tchawica-i-oskrzela', 'pluca'],
+    tool: {
+      href: '/inhalatory',
+      label: 'Instrukcja inhalatorów',
+      text: 'Wybierz swój inhalator, przejdź kroki i sprawdź swoją technikę.',
+    },
     reviewed: false,
   },
 ];

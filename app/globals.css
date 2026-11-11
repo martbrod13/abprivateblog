@@ -2271,3 +2271,326 @@ details.deep > div {
   margin-bottom: 0.35rem;
   color: var(--ink-soft);
 }
+
+/* ---------- inhalatory ---------- */
+
+.inhaler-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.inhaler-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  text-align: left;
+  padding: 1.3rem 1.2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.inhaler-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.inhaler-card svg {
+  width: 72px;
+  height: 72px;
+}
+
+.inhaler-card strong {
+  font-family: var(--font-serif-stack);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.inhaler-card span {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.inhaler-card small {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.breath-chip {
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-top: auto;
+}
+
+.breath-slow {
+  background: #e5f0f6;
+  color: #2f6f93;
+}
+
+.breath-fast {
+  background: var(--orange-soft);
+  color: #9a4f12;
+}
+
+.guide-head {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.guide-head-icon svg {
+  width: 88px;
+  height: 88px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.guide-aside {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (max-width: 960px) {
+  .guide-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.8rem;
+  min-height: 260px;
+}
+
+.step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.step-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.step-icon {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.step-card h3 {
+  font-size: 1.6rem;
+}
+
+.step-card p {
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+}
+
+.mistake {
+  background: var(--orange-soft);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
+
+.step-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.step-dots button {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  border: none;
+  padding: 0;
+  background: var(--line);
+  cursor: pointer;
+}
+
+.step-dots button.is-done {
+  background: var(--accent-soft);
+}
+
+.step-dots button.is-active {
+  background: var(--accent);
+}
+
+.all-steps {
+  padding-left: 1.3rem;
+  margin: 0;
+}
+
+.all-steps li {
+  margin-bottom: 0.6rem;
+}
+
+.all-steps strong {
+  display: block;
+}
+
+.all-steps span {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.check-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: var(--paper);
+}
+
+.check-row:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.check-row input {
+  margin-top: 0.3rem;
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.check-result {
+  margin-top: 1.2rem;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+}
+
+.check-result ul {
+  padding-left: 1.2rem;
+}
+
+.breath-pattern {
+  margin: 0 0 0.8rem;
+}
+
+.breath-pattern svg {
+  width: 100%;
+  height: auto;
+}
+
+.breath-pattern figcaption {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.3rem;
+}
+
+.breath-pattern figcaption span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.practice-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 0.8rem;
+}
+
+.practice-zone {
+  position: absolute;
+  left: 50%;
+  width: 33.3%;
+  top: 0;
+  bottom: 0;
+  background: var(--green-soft);
+}
+
+.practice-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--accent);
+  border-radius: 999px;
+  opacity: 0.85;
+}
+
+.practice-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0.3rem 0 0.9rem;
+}
+
+.practice-btn {
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.practice-btn.is-holding {
+  background: var(--accent-ink);
+  transform: scale(0.98);
+}
+
+.practice-feedback {
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0;
+  color: var(--ink-soft);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

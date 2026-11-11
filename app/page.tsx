@@ -99,7 +99,7 @@ export default function HomePage() {
       </section>
 
       <section className="section band-dark">
-        <div className="container cards-2" style={{ alignItems: 'center' }}>
+        <div className="container cards-3" style={{ alignItems: 'start' }}>
           <div>
             <span className="eyebrow" style={{ color: 'var(--glow)' }}>
               Śląsk i płuca
@@ -124,6 +124,19 @@ export default function HomePage() {
             </p>
             <Link href="/oddech" className="btn btn-light">
               Zacznij ćwiczenie
+            </Link>
+          </div>
+          <div>
+            <span className="eyebrow" style={{ color: 'var(--glow)' }}>
+              Inhalatory
+            </span>
+            <h2>Czy dobrze używasz inhalatora?</h2>
+            <p className="muted" style={{ maxWidth: '52ch' }}>
+              Wybierz swój typ inhalatora, przejdź instrukcję krok po kroku, przećwicz tempo wdechu i sprawdź, czy nie
+              popełniasz najczęstszych błędów.
+            </p>
+            <Link href="/inhalatory" className="btn btn-light">
+              Sprawdź technikę
             </Link>
           </div>
         </div>

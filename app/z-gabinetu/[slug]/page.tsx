@@ -136,6 +136,17 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
         </div>
 
         <aside>
+          {post.tool && (
+            <div className="card" style={{ borderColor: 'var(--accent)' }}>
+              <h3 style={{ fontSize: '1.1rem' }}>{post.tool.label}</h3>
+              <p className="muted" style={{ fontSize: '0.95rem' }}>
+                {post.tool.text}
+              </p>
+              <Link className="btn btn-primary" href={post.tool.href}>
+                Otwórz
+              </Link>
+            </div>
+          )}
           {post.relatedOrgans && (
             <div className="card">
               <h3 style={{ fontSize: '1.1rem' }}>Zobacz w Atlasie ciała</h3>

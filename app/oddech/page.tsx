@@ -38,7 +38,7 @@ export default function BreathPage() {
               Oddech przez zasznurowane usta spowalnia wydech i pomaga opróżnić płuca z powietrza – dzięki temu łatwiej
               zrobić kolejny wdech.
             </p>
-            <Link href="/czym-sie-rozni/astma-czy-pochp">Astma czy POChP? →</Link>
+            <Link href="/inhalatory">Jak używać inhalatora →</Link>
           </div>
           <div className="card">
             <h3>Ćwiczenia to nie leczenie</h3>

@@ -129,6 +129,8 @@ export interface Post {
   /** Ścieżka do nagrania audio w /public/audio – opcjonalnie */
   audio?: string;
   relatedOrgans?: string[];
+  /** link do narzędzia na stronie, np. instrukcji inhalatorów */
+  tool?: { href: string; label: string; text: string };
   reviewed: boolean;
 }
 
