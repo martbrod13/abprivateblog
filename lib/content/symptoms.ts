@@ -511,7 +511,7 @@ export const symptoms: Symptom[] = [
     region: 'psychika',
     keywords: ['smutek', 'depresja', 'lęk', 'stres', 'napady paniki', 'nastrój'],
     intro: 'Smutek, lęk czy brak energii trwające tygodnie to sygnał, by poszukać pomocy – tak samo jak przy bólu fizycznym.',
-    urgent: ['myśli o odebraniu sobie życia lub zrobieniu sobie krzywdy – dzwoń na 112; całodobowe, bezpłatne wsparcie: 800 70 2222 (Centrum Wsparcia) lub 116 123'],
+    urgent: ['myśli o odebraniu sobie życia lub zrobieniu sobie krzywdy – dzwoń na 112; bezpłatne wsparcie: 800 70 2222 (Centrum Wsparcia, całodobowo) lub 116 123 (Kryzysowy Telefon Zaufania)'],
     firstStep: { specialist: 'lekarz-rodzinny', text: 'Lekarz rodzinny, psycholog albo od razu psychiatra – do psychiatry i psychologa na NFZ nie trzeba skierowania.' },
     specialists: [
       { slug: 'psychiatra', when: 'objawy utrudniające codzienne życie, potrzeba leczenia' },

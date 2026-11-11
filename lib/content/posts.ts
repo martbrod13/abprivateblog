@@ -85,6 +85,11 @@ export const posts: Post[] = [
       },
     ],
     relatedOrgans: ['pluca', 'tchawica-i-oskrzela'],
+    tool: {
+      href: '/palenie#spirometria',
+      label: 'Czy powinienem zrobić spirometrię?',
+      text: 'Kilka pytań, które pomogą zdecydować, czy porozmawiać z lekarzem o badaniu.',
+    },
     reviewed: false,
   },
   {

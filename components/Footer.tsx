@@ -35,6 +35,9 @@ export default function Footer() {
               <Link href="/inhalatory">Jak używać inhalatora</Link>
             </li>
             <li>
+              <Link href="/palenie">Palenie i płuca</Link>
+            </li>
+            <li>
               <Link href="/teczka">Teczka na wizytę</Link>
             </li>
             <li>

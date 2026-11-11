@@ -3023,3 +3023,116 @@ details.deep > div {
   margin: 0.4rem 0 0;
   padding-left: 1.2rem;
 }
+
+/* ---------- palenie i płuca ---------- */
+
+.quit-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.quit-stats div {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.quit-stats strong {
+  display: block;
+  font-family: var(--font-serif-stack);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.quit-stats span {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .quit-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quit-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+}
+
+.quit-timeline li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.9rem;
+  position: relative;
+  padding-bottom: 1.1rem;
+}
+
+.quit-timeline li::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 36px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.quit-timeline li:last-child::before {
+  display: none;
+}
+
+.quit-timeline li.is-reached::before {
+  background: var(--accent);
+}
+
+.quit-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+.quit-timeline li.is-reached .quit-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.quit-timeline strong {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.quit-timeline p {
+  margin: 0.15rem 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 0.97rem;
+}
+
+.quit-progress {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+  max-width: 320px;
+  margin-bottom: 0.2rem;
+}
+
+.quit-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
