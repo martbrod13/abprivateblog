@@ -1,19 +1,36 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { quiz } from '@/lib/content/firstaid';
 
 // Quiz „Co robisz?” – krótkie scenki. Odpowiadanie na pytania utrwala wiedzę
 // skuteczniej niż samo czytanie.
 
+const ROUND = 8;
+
+function shuffled<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let k = a.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [a[k], a[j]] = [a[j], a[k]];
+  }
+  return a;
+}
+
 export default function FirstAidQuiz() {
+  // pierwsze renderowanie bez losowania (zgodność z serwerem), potem losujemy 8 scenek
+  const [set, setSet] = useState(() => quiz.slice(0, ROUND));
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
 
-  const q = quiz[i];
+  useEffect(() => {
+    setSet(shuffled(quiz).slice(0, ROUND));
+  }, []);
+
+  const q = set[i];
 
   const pick = (idx: number) => {
     if (picked !== null) return;
@@ -22,7 +39,7 @@ export default function FirstAidQuiz() {
   };
 
   const next = () => {
-    if (i === quiz.length - 1) {
+    if (i === set.length - 1) {
       setDone(true);
       return;
     }
@@ -31,6 +48,7 @@ export default function FirstAidQuiz() {
   };
 
   const restart = () => {
+    setSet(shuffled(quiz).slice(0, ROUND));
     setI(0);
     setPicked(null);
     setScore(0);
@@ -38,17 +56,17 @@ export default function FirstAidQuiz() {
   };
 
   if (done) {
-    const all = score === quiz.length;
+    const all = score === set.length;
     return (
       <div className="card quiz-card" aria-live="polite">
         <p className="eyebrow">Wynik</p>
         <h3 style={{ fontSize: '2rem' }}>
-          {score} / {quiz.length}
+          {score} / {set.length}
         </h3>
         <p>
           {all
-            ? 'Brawo! Wiesz, co robić. Wróć do quizu za kilka tygodni – powtórki sprawiają, że wiedza zostaje na dłużej.'
-            : 'Dobry start! Przejrzyj karty, w których się pomyliłeś, i spróbuj jeszcze raz – za drugim razem zapamiętasz na dłużej.'}
+            ? 'Brawo! Wiesz, co robić. Zagraj jeszcze raz – za każdym razem losujemy inne scenki.'
+            : 'Dobry start! Przejrzyj karty, w których się pomyliłeś, i spróbuj jeszcze raz – scenki losują się za każdym razem.'}
         </p>
         <button type="button" className="btn btn-primary" onClick={restart}>
           Jeszcze raz
@@ -61,7 +79,7 @@ export default function FirstAidQuiz() {
     <div className="card quiz-card">
       <div className="quiz-top">
         <span className="eyebrow" style={{ margin: 0 }}>
-          Scenka {i + 1} z {quiz.length}
+          Scenka {i + 1} z {set.length}
         </span>
         <span className="muted" style={{ fontSize: '0.9rem' }}>
           Wynik: {score}
@@ -86,7 +104,7 @@ export default function FirstAidQuiz() {
       )}
       {picked !== null && (
         <button type="button" className="btn btn-primary" style={{ marginTop: '1rem' }} onClick={next}>
-          {i === quiz.length - 1 ? 'Pokaż wynik' : 'Następna scenka →'}
+          {i === set.length - 1 ? 'Pokaż wynik' : 'Następna scenka →'}
         </button>
       )}
     </div>

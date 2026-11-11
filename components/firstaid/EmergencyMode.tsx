@@ -113,7 +113,7 @@ export default function EmergencyMode({ aid }: { aid: AidScenario }) {
             <p className="emergency-detail">{s.detail}</p>
             {aid.metronome && /uciśnię|Nie przerywaj/.test(s.title) && (
               <div style={{ marginTop: '1rem' }}>
-                <CprMetronome />
+                <CprMetronome compressions={aid.slug === 'dziecko-nie-oddycha' ? 15 : 30} />
               </div>
             )}
           </div>

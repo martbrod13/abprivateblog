@@ -9,7 +9,7 @@ const BPM = 110;
 const INTERVAL = 60000 / BPM;
 const BREATH_PAUSE = 4000;
 
-export default function CprMetronome() {
+export default function CprMetronome({ compressions = 30 }: { compressions?: number }) {
   const [running, setRunning] = useState(false);
   const [count, setCount] = useState(0);
   const [phase, setPhase] = useState<'press' | 'breath'>('press');
@@ -59,7 +59,7 @@ export default function CprMetronome() {
       setPulse(true);
       window.setTimeout(() => setPulse(false), 120);
       click(next === 1);
-      if (withBreaths && next >= 30) {
+      if (withBreaths && next >= compressions) {
         timerRef.current = window.setTimeout(() => {
           if (cancelled) return;
           setPhase('breath');
@@ -73,7 +73,7 @@ export default function CprMetronome() {
         }, INTERVAL);
         return;
       }
-      if (!withBreaths && next >= 30) stateRef.current.count = 0;
+      if (!withBreaths && next >= compressions) stateRef.current.count = 0;
       timerRef.current = window.setTimeout(beat, INTERVAL);
     };
     beat();
@@ -81,7 +81,7 @@ export default function CprMetronome() {
       cancelled = true;
       if (timerRef.current) window.clearTimeout(timerRef.current);
     };
-  }, [running, withBreaths]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [running, withBreaths, compressions]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => void audioRef.current?.close().catch(() => undefined), []);
 
@@ -120,13 +120,13 @@ export default function CprMetronome() {
         ) : (
           <>
             <strong>{count}</strong>
-            <span>{withBreaths ? 'z 30' : 'uciskaj'}</span>
+            <span>{withBreaths ? `z ${compressions}` : 'uciskaj'}</span>
           </>
         )}
       </button>
       <div className="metro-controls">
         <label className="check">
-          <input type="checkbox" checked={withBreaths} onChange={(e) => setWithBreaths(e.target.checked)} disabled={running} /> z oddechami (30 : 2)
+          <input type="checkbox" checked={withBreaths} onChange={(e) => setWithBreaths(e.target.checked)} disabled={running} /> z oddechami ({compressions} : 2)
         </label>
         <label className="check">
           <input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /> dźwięk
