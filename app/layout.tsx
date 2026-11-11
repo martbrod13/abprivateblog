@@ -30,6 +30,10 @@ export const metadata: Metadata = {
     description: site.description,
     locale: 'pl_PL',
     type: 'website',
+    siteName: site.name,
+  },
+  twitter: {
+    card: 'summary_large_image',
   },
 };
 

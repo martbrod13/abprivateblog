@@ -14,6 +14,7 @@ import OrganIcon from '@/components/atlas/OrganIcon';
 import ModeTabs from '@/components/ModeTabs';
 import ReviewNote, { ReviewedBadge } from '@/components/ReviewNote';
 import JsonLd from '@/components/JsonLd';
+import ReadAloud from '@/components/ReadAloud';
 
 type Params = { slug: string };
 
@@ -217,7 +218,7 @@ export default async function OrganPage({ params }: { params: Promise<Params> })
             : {}),
         }}
       />
-      <div className="container">
+      <div className="container" id="czytaj">
         <div className="organ-hero">
           <div className="organ-hero-art">
             <OrganIcon slug={organ.slug} title={organ.name} />
@@ -240,6 +241,7 @@ export default async function OrganPage({ params }: { params: Promise<Params> })
             </p>
             <p className="lead">{organ.what}</p>
             {organ.reviewed ? <ReviewedBadge /> : <ReviewNote />}
+            <ReadAloud targetId="czytaj" />
           </div>
         </div>
 

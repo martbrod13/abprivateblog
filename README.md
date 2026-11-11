@@ -48,6 +48,11 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
 
+## Czytanie na głos i podglądy linków
+
+- Przycisk **„Przeczytaj mi”** (`components/ReadAloud.tsx`) jest na stronach narządów, objawów, specjalistów, porównań, wpisów i ścieżki pacjenta. Używa głosu wbudowanego w telefon lub komputer – nic nie kosztuje i nie wysyła tekstu. Elementy z `data-noread` są pomijane.
+- **Podglądy linków** (`lib/og.tsx` + pliki `opengraph-image.tsx`) – przy wysyłaniu linku na Messengerze, Facebooku czy WhatsAppie pojawia się grafika z tytułem strony. Kroje (Fraunces, Inter) są pobierane z Google Fonts podczas generowania obrazka.
+
 ## Model 3D
 
 Model jest zbudowany w kodzie z prostych brył three.js (`components/atlas/bodyModel.ts`) – nie używa żadnych

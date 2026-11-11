@@ -10,6 +10,7 @@ import DepthToggle from '@/components/DepthToggle';
 import ReviewNote, { ReviewedBadge } from '@/components/ReviewNote';
 import OrganIcon from '@/components/atlas/OrganIcon';
 import JsonLd from '@/components/JsonLd';
+import ReadAloud from '@/components/ReadAloud';
 
 type Params = { slug: string };
 
@@ -62,7 +63,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
   );
 
   return (
-    <article className="container">
+    <article className="container" id="czytaj">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -92,6 +93,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
             {doctorFullName} · {formatDate(post.date)}
           </p>
           {post.reviewed ? <ReviewedBadge /> : <ReviewNote />}
+          <ReadAloud targetId="czytaj" />
 
           <div className="patient-asks">
             <small>Pacjent pyta</small>

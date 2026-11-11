@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { specialists, noReferralExtra } from '@/lib/content/specialists';
 import { site } from '@/lib/site';
 import ReviewNote from '@/components/ReviewNote';
+import ReadAloud from '@/components/ReadAloud';
 
 export const metadata: Metadata = {
   title: 'Ścieżka pacjenta – jak dostać się do lekarza na NFZ',
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function PatientPathPage() {
   const free = specialists.filter((s) => !s.referral && s.slug !== 'lekarz-rodzinny');
   return (
-    <div className="container">
+    <div className="container" id="czytaj">
       <header className="page-head narrow">
         <nav className="breadcrumbs" aria-label="Okruszki">
           <Link href="/do-kogo">Do kogo z tym?</Link> / Ścieżka pacjenta
@@ -27,6 +28,7 @@ export default function PatientPathPage() {
           podpowiedziami, jak zaoszczędzić czas.
         </p>
         <ReviewNote compact />
+        <ReadAloud targetId="czytaj" />
       </header>
 
       <ol className="path">

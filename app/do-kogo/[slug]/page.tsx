@@ -10,6 +10,7 @@ import ReviewNote, { ReviewedBadge } from '@/components/ReviewNote';
 import ShareButton from '@/components/ShareButton';
 import OrganIcon from '@/components/atlas/OrganIcon';
 import JsonLd from '@/components/JsonLd';
+import ReadAloud from '@/components/ReadAloud';
 
 type Params = { slug: string };
 
@@ -48,7 +49,7 @@ export default async function SymptomPage({ params }: { params: Promise<Params> 
   const related = symptoms.filter((x) => x.region === s.region && x.slug !== s.slug);
 
   return (
-    <article className="container">
+    <article className="container" id="czytaj">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -67,6 +68,7 @@ export default async function SymptomPage({ params }: { params: Promise<Params> 
         <h1>{s.name}</h1>
         <p className="lead">{s.intro}</p>
         {s.reviewed ? <ReviewedBadge /> : <ReviewNote />}
+        <ReadAloud targetId="czytaj" />
       </header>
 
       <div className="article-grid">
