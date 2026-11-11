@@ -1,7 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { doctorFullName } from '@/lib/content/doctor';
+import { getSymptom } from '@/lib/content/symptoms';
+import type { Symptom } from '@/lib/content/symptoms';
 
 // „Teczka na wizytę” – wszystko dzieje się w przeglądarce. Nic nie jest wysyłane na serwer
 // ani zapisywane. Po zamknięciu karty dane znikają.
@@ -68,6 +70,17 @@ function packYears(perDay: string, years: string): number | null {
 
 export default function Teczka() {
   const [d, setD] = useState<Data>(empty);
+  const [symptom, setSymptom] = useState<Symptom | null>(null);
+
+  // /teczka?objaw=kaszel – wypełnia główny problem i pokazuje pytania, które zada lekarz
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('objaw');
+    const s = slug ? getSymptom(slug) : undefined;
+    if (s) {
+      setSymptom(s);
+      setD((prev) => (prev.main ? prev : { ...prev, main: s.name }));
+    }
+  }, []);
   const [preview, setPreview] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -157,6 +170,17 @@ export default function Teczka() {
   }
 
   return (
+    <>
+    {symptom && (
+      <div className="teczka-hint">
+        <strong>Lekarz może zapytać – {symptom.name.toLowerCase()}:</strong>
+        <ul>
+          {symptom.doctorAsks.map((q) => (
+            <li key={q}>{q}</li>
+          ))}
+        </ul>
+      </div>
+    )}
     <form
       className="card form-grid"
       onSubmit={(e) => {
@@ -290,5 +314,6 @@ export default function Teczka() {
         zamknięciu.
       </p>
     </form>
+    </>
   );
 }

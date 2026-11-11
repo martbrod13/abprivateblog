@@ -2,8 +2,10 @@ import { organs } from './organs';
 import { kompas } from './kompas';
 import { comparisons } from './comparisons';
 import { posts } from './posts';
+import { symptoms } from './symptoms';
+import { specialists } from './specialists';
 
-export type SearchKind = 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
+export type SearchKind = 'Do kogo z tym?' | 'Specjalista' | 'Kompas' | 'Narząd' | 'Porównanie' | 'Z gabinetu' | 'Narzędzie';
 
 export interface SearchItem {
   title: string;
@@ -25,6 +27,22 @@ export function normalize(input: string): string {
 
 export function buildSearchIndex(): SearchItem[] {
   const items: SearchItem[] = [];
+  for (const s of symptoms) {
+    items.push({
+      title: s.name,
+      href: `/do-kogo/${s.slug}`,
+      kind: 'Do kogo z tym?',
+      text: normalize([s.name, ...s.keywords, s.intro].join(' ')),
+    });
+  }
+  for (const s of specialists) {
+    items.push({
+      title: s.name,
+      href: `/specjalisci/${s.slug}`,
+      kind: 'Specjalista',
+      text: normalize([s.name, s.field, ...s.goWith].join(' ')),
+    });
+  }
   for (const s of kompas) {
     items.push({
       title: s.title,
@@ -79,6 +97,7 @@ export function searchItems(index: SearchItem[], query: string, limit = 8): Sear
         else if (item.text.includes(w)) score += 1;
         else if (w.length > 4 && item.text.includes(w.slice(0, w.length - 2))) score += 0.5;
       }
+      if (item.kind === 'Do kogo z tym?') score += 0.4;
       if (item.kind === 'Kompas') score += 0.2;
       return { item, score };
     })

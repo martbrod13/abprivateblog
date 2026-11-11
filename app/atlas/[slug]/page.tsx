@@ -6,6 +6,8 @@ import { systems } from '@/lib/content/systems';
 import { kompas } from '@/lib/content/kompas';
 import { comparisons } from '@/lib/content/comparisons';
 import { posts } from '@/lib/content/posts';
+import { symptoms } from '@/lib/content/symptoms';
+import { getSpecialist } from '@/lib/content/specialists';
 import { doctor } from '@/lib/content/doctor';
 import { site } from '@/lib/site';
 import OrganIcon from '@/components/atlas/OrganIcon';
@@ -40,6 +42,7 @@ export default async function OrganPage({ params }: { params: Promise<Params> })
   const relatedKompas = kompas.filter((k) => k.relatedOrgans?.includes(organ.slug));
   const relatedComparisons = comparisons.filter((c) => c.relatedOrgans?.includes(organ.slug));
   const relatedPosts = posts.filter((p) => p.relatedOrgans?.includes(organ.slug));
+  const organSymptoms = symptoms.filter((s) => s.organs?.includes(organ.slug));
 
   const learn = (
     <div className="article-grid">
@@ -135,11 +138,18 @@ export default async function OrganPage({ params }: { params: Promise<Params> })
             <strong>Specjaliści, którzy się tym zajmują:</strong>
           </p>
           <div className="specialists">
-            {organ.trouble.specialists.map((s) => (
-              <span key={s} className="chip">
-                {s}
-              </span>
-            ))}
+            {organ.trouble.specialists.map((name) => {
+              const sp = getSpecialist(name);
+              return sp ? (
+                <Link key={name} className="chip" href={`/specjalisci/${sp.slug}`}>
+                  {name}
+                </Link>
+              ) : (
+                <span key={name} className="chip">
+                  {name}
+                </span>
+              );
+            })}
           </div>
           <p className="muted" style={{ marginTop: '1rem', marginBottom: 0, fontSize: '0.92rem' }}>
             Na NFZ do większości specjalistów potrzebne jest skierowanie, zwykle od lekarza rodzinnego.
@@ -147,6 +157,18 @@ export default async function OrganPage({ params }: { params: Promise<Params> })
         </div>
       </div>
       <aside>
+        {organSymptoms.length > 0 && (
+          <div className="card" style={{ borderColor: 'var(--accent)' }}>
+            <h3 style={{ fontSize: '1.1rem' }}>Do kogo z tym?</h3>
+            <ul style={{ paddingLeft: '1.1rem', margin: 0 }}>
+              {organSymptoms.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/do-kogo/${s.slug}`}>{s.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {relatedKompas.length > 0 && (
           <div className="card">
             <h3 style={{ fontSize: '1.1rem' }}>Sprawdź w Kompasie, jak pilne to jest</h3>
