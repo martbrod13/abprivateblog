@@ -100,7 +100,7 @@ export default async function AidPage({ params }: { params: Promise<Params> }) {
           {a.metronome && (
             <section className="card" style={{ marginTop: '1.5rem' }}>
               <h2 style={{ fontSize: '1.5rem', marginTop: 0 }}>Poczuj tempo uciśnięć</h2>
-              <CprMetronome />
+              <CprMetronome compressions={a.slug === 'dziecko-nie-oddycha' ? 15 : 30} />
             </section>
           )}
 
@@ -153,8 +153,9 @@ export default async function AidPage({ params }: { params: Promise<Params> }) {
       </div>
 
       <p className="muted" style={{ fontSize: '0.85rem', marginTop: '2rem' }}>
-        Na podstawie wytycznych Europejskiej Rady Resuscytacji (ERC 2021). Dotyczy dorosłych. Strona nie zastępuje kursu
-        pierwszej pomocy.
+        Na podstawie wytycznych Europejskiej Rady Resuscytacji (ERC 2021).{' '}
+        {a.category === 'dzieci' ? 'Karta dotyczy dzieci i niemowląt.' : 'Dotyczy dorosłych – u dzieci część zasad jest inna.'} Strona nie
+        zastępuje kursu pierwszej pomocy.
       </p>
     </article>
   );

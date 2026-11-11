@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { firstAid } from '@/lib/content/firstaid';
 import CprMetronome from '@/components/firstaid/CprMetronome';
 import FirstAidQuiz from '@/components/firstaid/FirstAidQuiz';
+import AidBrowser from '@/components/firstaid/AidBrowser';
 import ReviewNote from '@/components/ReviewNote';
 
 export const metadata: Metadata = {
@@ -13,7 +14,6 @@ export const metadata: Metadata = {
 
 export default function FirstAidPage() {
   const cpr = firstAid.find((a) => a.slug === 'nie-oddycha');
-  const others = firstAid.filter((a) => a.slug !== 'nie-oddycha' && a.slug !== 'jak-dzwonic-112');
   const call = firstAid.find((a) => a.slug === 'jak-dzwonic-112');
 
   return (
@@ -29,7 +29,8 @@ export default function FirstAidPage() {
             Zapamiętaj hasło.
           </h1>
           <p className="lead">
-            W stresie nikt nie pamięta podręcznika. Dlatego każda sytuacja ma tu jedno krótkie hasło i kilka dużych kroków.
+            W stresie nikt nie pamięta podręcznika. Dlatego każda z {firstAid.length} sytuacji ma tu jedno krótkie hasło i kilka
+            dużych kroków.
             Gdy coś się stanie – otwórz kartę i włącz tryb awaryjny, który poprowadzi Cię krok po kroku.
           </p>
           <div className="tag-row" style={{ gap: '0.6rem' }}>
@@ -85,20 +86,8 @@ export default function FirstAidPage() {
 
       <section className="section-tight">
         <h2>Co się dzieje?</h2>
-        <div className="aid-grid">
-          {others.map((a) => (
-            <Link key={a.slug} href={`/pierwsza-pomoc/${a.slug}`} className="aid-card" style={{ borderTopColor: a.color }}>
-              <span className="aid-icon" aria-hidden="true">
-                {a.icon}
-              </span>
-              <strong>{a.title}</strong>
-              <span className="aid-hook" style={{ color: a.color }}>
-                {a.hook}
-              </span>
-              <span className="muted aid-short">{a.short}</span>
-            </Link>
-          ))}
-        </div>
+        <p className="muted">{firstAid.length} sytuacji – wpisz, co się stało, albo wybierz kategorię.</p>
+        <AidBrowser />
       </section>
 
       <section className="section-tight" id="quiz" style={{ scrollMarginTop: '100px' }}>
@@ -106,8 +95,8 @@ export default function FirstAidPage() {
           <div>
             <h2>Sprawdź się: co robisz?</h2>
             <p className="muted">
-              8 krótkich scenek. Odpowiadanie na pytania utrwala wiedzę dużo lepiej niż samo czytanie – zrób quiz raz na
-              jakiś czas.
+              8 losowych scenek. Odpowiadanie na pytania utrwala wiedzę dużo lepiej niż samo czytanie – zrób quiz raz na
+              jakiś czas, za każdym razem wylosują się inne.
             </p>
             <FirstAidQuiz />
           </div>
@@ -133,8 +122,8 @@ export default function FirstAidPage() {
         </div>
         <ReviewNote compact />
         <p className="muted" style={{ fontSize: '0.85rem' }}>
-          Na podstawie wytycznych Europejskiej Rady Resuscytacji (ERC 2021). Dotyczy dorosłych – pierwsza pomoc u dzieci i
-          niemowląt wygląda częściowo inaczej.
+          Na podstawie wytycznych Europejskiej Rady Resuscytacji (ERC 2021). Pierwsza pomoc u dzieci i niemowląt wygląda
+          częściowo inaczej – dlatego ma osobne karty.
         </p>
       </section>
     </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { firstAid } from '@/lib/content/firstaid';
+import { aidCategories, firstAid } from '@/lib/content/firstaid';
 import { site } from '@/lib/site';
 import PrintButton from '@/components/PrintButton';
 
@@ -26,21 +26,30 @@ export default function CheatSheetPage() {
           <strong>W nagłej sytuacji: 112</strong>
           <span>Gdzie · Co · Kto · głośnik · nie rozłączaj się pierwszy</span>
         </div>
-        <div className="cheat-grid">
-          {firstAid
-            .filter((a) => a.slug !== 'jak-dzwonic-112')
-            .map((a) => (
-              <div key={a.slug} className="cheat-item" style={{ borderLeftColor: a.color }}>
-                <span className="cheat-title">
-                  {a.icon} {a.title}
-                </span>
-                <strong className="cheat-hook" style={{ color: a.color }}>
-                  {a.hook}
-                </strong>
-                <span className="cheat-remember">{a.remember}</span>
+        {aidCategories.map((c) => {
+          const items = firstAid.filter((a) => a.category === c.id && a.slug !== 'jak-dzwonic-112');
+          if (items.length === 0) return null;
+          return (
+            <div key={c.id} className="cheat-section">
+              <p className="cheat-cat">
+                {c.icon} {c.name}
+              </p>
+              <div className="cheat-grid">
+                {items.map((a) => (
+                  <div key={a.slug} className="cheat-item" style={{ borderLeftColor: a.color }}>
+                    <span className="cheat-title">
+                      {a.icon} {a.title}
+                    </span>
+                    <strong className="cheat-hook" style={{ color: a.color }}>
+                      {a.hook}
+                    </strong>
+                    <span className="cheat-remember">{a.remember}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-        </div>
+            </div>
+          );
+        })}
         <p className="cheat-foot">
           {site.name} · pierwsza pomoc u dorosłych wg wytycznych ERC 2021 · nie zastępuje kursu pierwszej pomocy
         </p>

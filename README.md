@@ -45,7 +45,7 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/inhalatory` | Instrukcja 6 typów inhalatorów: kroki, częste błędy, wzorzec wdechu, ćwiczenie tempa, test techniki |
 | `/palenie` | Palenie i płuca: test „Czy zrobić spirometrię?”, licznik po rzuceniu palenia (oś czasu WHO, zaoszczędzone pieniądze), gdzie szukać pomocy |
 | `/slownik` | Słownik „Co znaczy w moim opisie?”: wklej opis RTG/TK lub spirometrii → podświetlone terminy z wyjaśnieniami (34 terminy); tekst nie opuszcza przeglądarki |
-| `/pierwsza-pomoc` | Pierwsza pomoc: 13 sytuacji z hasłami do zapamiętania (np. „5 + 5”, „UDAR”, „Woda przez 20 minut”), metronom RKO, quiz „Co robisz?” |
+| `/pierwsza-pomoc` | Pierwsza pomoc: 33 sytuacje w 5 kategoriach (w tym dzieci i niemowlęta), wyszukiwarka, z hasłami do zapamiętania (np. „5 + 5”, „UDAR”, „Woda przez 20 minut”), metronom RKO (30:2 i 15:2 dla dzieci), quiz z losowanymi scenkami |
 | `/pierwsza-pomoc/[sytuacja]` | Karta z krokami, „czego nie robić” i **trybem awaryjnym** (duże kroki, czytanie na głos, ekran nie gaśnie, stały przycisk 112) |
 | `/pierwsza-pomoc/sciagawka` | Wszystkie hasła na jednej kartce do druku |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |

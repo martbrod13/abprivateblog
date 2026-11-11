@@ -3864,3 +3864,27 @@ details.deep > div {
   border-left: 1px solid rgba(255, 255, 255, 0.4);
   font-weight: 600;
 }
+
+.aid-group-title {
+  font-family: var(--font-sans-stack);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 0.8rem;
+}
+
+.cheat-section {
+  margin-bottom: 0.9rem;
+  break-inside: avoid;
+}
+
+.cheat-cat {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
