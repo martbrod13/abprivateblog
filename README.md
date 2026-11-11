@@ -50,6 +50,7 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/pierwsza-pomoc/sciagawka` | Wszystkie hasła na jednej kartce do druku |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
+| `/recenzja` | **Ukryta** strona recenzji dla taty (noindex, poza menu i sitemap): cała treść medyczna w jednym miejscu, przyciski „Zatwierdzam / Do poprawy”, notatki, eksport uwag, wersja do druku |
 
 ## Czytanie na głos i podglądy linków
 
@@ -87,7 +88,7 @@ informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmie�
 
 ## Do zrobienia przed publikacją
 
-- [ ] Tata czyta i poprawia **wszystkie** treści medyczne, potem `reviewed: true`
+- [ ] Tata czyta i poprawia **wszystkie** treści medyczne na `/recenzja`, potem `reviewed: true` (lista z eksportu podaje plik i slug)
 - [ ] Potwierdzić numer PWZ (w `doctor.ts` jest numer z publicznych katalogów) → `pwzConfirmed: true`
 - [x] Zdjęcie taty (z ZnanyLekarz, przycięte) – najlepiej podmienić na oryginał w wyższej rozdzielczości: `public/lekarz/arkadiusz-brodowski.jpg`
 - [ ] Kilka zdań o tacie w `doctor.ts` (`about`) i pełna nazwa szpitala w Piekarach Śląskich
