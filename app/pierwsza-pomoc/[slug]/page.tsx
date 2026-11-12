@@ -6,6 +6,7 @@ import EmergencyMode from '@/components/firstaid/EmergencyMode';
 import CprMetronome from '@/components/firstaid/CprMetronome';
 import ReviewNote, { ReviewedBadge } from '@/components/ReviewNote';
 import ReadAloud from '@/components/ReadAloud';
+import OfflineReady from '@/components/pwa/OfflineReady';
 
 type Params = { slug: string };
 
@@ -157,6 +158,7 @@ export default async function AidPage({ params }: { params: Promise<Params> }) {
         {a.category === 'dzieci' ? 'Karta dotyczy dzieci i niemowląt.' : 'Dotyczy dorosłych – u dzieci część zasad jest inna.'} Strona nie
         zastępuje kursu pierwszej pomocy.
       </p>
+      <OfflineReady silent />
     </article>
   );
 }

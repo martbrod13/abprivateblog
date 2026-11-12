@@ -50,7 +50,8 @@ Sprawdzenie typów: `npm run typecheck`.
 | `/pierwsza-pomoc/sciagawka` | Wszystkie hasła na jednej kartce do druku |
 | `/lekarz` | Profil taty, adresy gabinetów, przycisk ZnanyLekarz |
 | `/informacje` | Zastrzeżenia medyczne i prywatność |
-| `/recenzja` | **Ukryta** strona recenzji dla taty (noindex, poza menu i sitemap): cała treść medyczna w jednym miejscu, przyciski „Zatwierdzam / Do poprawy”, notatki, eksport uwag, wersja do druku |
+| `/offline` | Strona „Brak internetu” z listą kart pierwszej pomocy (pokazuje ją service worker) |
+| `/recenzja` | **Ukryta, na hasło** strona recenzji dla taty (noindex, poza menu i sitemap): cała treść medyczna w jednym miejscu, przyciski „Zatwierdzam / Do poprawy”, notatki, eksport uwag, wersja do druku |
 
 ## Czytanie na głos i podglądy linków
 
@@ -101,7 +102,25 @@ informację „wersja robocza – czeka na weryfikację”. Po sprawdzeniu zmie�
 - [ ] Nazwa strony (`lib/site.ts`, teraz „Oddech i Ciało”) i domena
 - [ ] Ustawić `NEXT_PUBLIC_SITE_URL` (np. w Vercel) na docelowy adres
 - [ ] Przegląd stron „Informacje prawne” przez osobę znającą RODO
+- [ ] Ustawić w Vercelu hasło `REVIEW_PASSWORD` (bez niego `/recenzja` na produkcji jest wyłączona)
+- [ ] Tata przegląda stronę pod kątem zasad Kodeksu Etyki Lekarskiej (informacja tak, reklama nie)
+- [ ] Na telefonie: wejść w Pierwszą pomoc, włączyć tryb samolotowy i sprawdzić, czy karty się otwierają
 
 ## Publikacja
 
 Najprościej przez [Vercel](https://vercel.com): import repozytorium z GitHuba, bez dodatkowej konfiguracji.
+
+### Hasło do strony recenzji
+
+W Vercelu: **Project → Settings → Environment Variables** → dodaj `REVIEW_PASSWORD` z wybranym hasłem
+(najlepiej bez polskich znaków – Safari bywa z nimi kapryśne) → **Redeploy**.
+Tata wchodzi na `/recenzja`, przeglądarka pyta o login i hasło: login może być dowolny, liczy się hasło.
+Lokalnie (`npm run dev`) bez ustawionego hasła strona jest otwarta.
+
+### Aplikacja i tryb offline
+
+- `app/manifest.ts` + ikony w `public/icons` – stronę można zainstalować na telefonie.
+- `public/sw.js` – service worker. Po wejściu do działu Pierwsza pomoc zapisuje na urządzeniu wszystkie karty
+  (lista: `/offline-pages.json`), więc działają bez internetu. Przy słabym zasięgu karta pokazuje się po 3 s z pamięci.
+- Service worker działa tylko w wersji produkcyjnej (`npm run build && npm start` albo Vercel), w `npm run dev` jest wyłączony.
+- Po każdym wdrożeniu zapisane pliki odświeżają się same (wersja z `VERCEL_GIT_COMMIT_SHA`).

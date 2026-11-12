@@ -4320,3 +4320,77 @@ details.deep > div {
     print-color-adjust: exact;
   }
 }
+
+/* ---------- offline i instalacja aplikacji ---------- */
+
+.offline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.4rem;
+}
+
+.offline-list a {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.offline-list a:hover {
+  border-color: var(--red);
+}
+
+.offline-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.95rem;
+}
+
+.offline-card.is-ready {
+  border-color: #b9dcc6;
+  background: var(--green-soft);
+}
+
+.offline-status {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.offline-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  flex: none;
+}
+
+.offline-card.is-ready .offline-dot {
+  background: var(--green);
+}
+
+.offline-card .btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.92rem;
+}
+
+.ios-hint {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
