@@ -5,6 +5,7 @@ import CprMetronome from '@/components/firstaid/CprMetronome';
 import FirstAidQuiz from '@/components/firstaid/FirstAidQuiz';
 import AidBrowser from '@/components/firstaid/AidBrowser';
 import ReviewNote from '@/components/ReviewNote';
+import OfflineReady from '@/components/pwa/OfflineReady';
 
 export const metadata: Metadata = {
   title: 'Pierwsza pomoc krok po kroku – hasła, które zapamiętasz',
@@ -57,6 +58,8 @@ export default function FirstAidPage() {
           </Link>
         )}
       </header>
+
+      <OfflineReady />
 
       {cpr && (
         <section className="aid-cpr">

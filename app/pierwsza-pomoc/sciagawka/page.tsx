@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { aidCategories, firstAid } from '@/lib/content/firstaid';
 import { site } from '@/lib/site';
 import PrintButton from '@/components/PrintButton';
+import OfflineReady from '@/components/pwa/OfflineReady';
 
 export const metadata: Metadata = {
   title: 'Ściągawka pierwszej pomocy do druku',
@@ -54,6 +55,7 @@ export default function CheatSheetPage() {
           {site.name} · pierwsza pomoc u dorosłych wg wytycznych ERC 2021 · nie zastępuje kursu pierwszej pomocy
         </p>
       </div>
+      <OfflineReady silent />
     </div>
   );
 }

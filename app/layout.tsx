@@ -5,6 +5,7 @@ import { site } from '@/lib/site';
 import EmergencyBar from '@/components/EmergencyBar';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
 
 const serif = Fraunces({
   subsets: ['latin', 'latin-ext'],
@@ -35,6 +36,11 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
   },
+  appleWebApp: {
+    capable: true,
+    title: site.name,
+    statusBarStyle: 'default',
+  },
 };
 
 export const viewport: Viewport = {
@@ -52,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="tresc">{children}</main>
         <Footer />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
