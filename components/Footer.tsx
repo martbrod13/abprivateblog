@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { nav, site } from '@/lib/site';
+import { menuGroups, site } from '@/lib/site';
 import { doctor, doctorFullName } from '@/lib/content/doctor';
 
 export default function Footer() {
@@ -18,41 +18,19 @@ export default function Footer() {
             <a href="tel:112">112</a>.
           </p>
         </div>
-        <nav aria-label="Stopka">
-          <ul className="footer-links">
-            {nav.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href}>{n.label}</Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/powietrze">Jakość powietrza</Link>
-            </li>
-            <li>
-              <Link href="/oddech">Trener oddechu</Link>
-            </li>
-            <li>
-              <Link href="/specjalisci">Specjaliści</Link>
-            </li>
-            <li>
-              <Link href="/sciezka-pacjenta">Ścieżka pacjenta (NFZ)</Link>
-            </li>
-            <li>
-              <Link href="/inhalatory">Jak używać inhalatora</Link>
-            </li>
-            <li>
-              <Link href="/palenie">Palenie i płuca</Link>
-            </li>
-            <li>
-              <Link href="/slownik">Słownik: co znaczy w moim opisie?</Link>
-            </li>
-            <li>
-              <Link href="/teczka">Teczka na wizytę</Link>
-            </li>
-            <li>
-              <Link href="/informacje">Informacje prawne i prywatność</Link>
-            </li>
-          </ul>
+        <nav aria-label="Stopka" className="footer-map">
+          {menuGroups.map((g) => (
+            <div key={g.title}>
+              <p className="footer-heading">{g.title}</p>
+              <ul className="footer-links">
+                {g.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
         <div>
           <p className="footer-heading">Przydatne numery</p>
