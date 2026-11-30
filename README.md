@@ -1,6 +1,6 @@
 # Oddech i Ciało – strona lek. Arkadiusza Brodowskiego
 
-Private blog for my dad! I love you ❤️
+Private blog for patient
 
 Edukacyjna strona i blog pulmonologa i internisty. Next.js 15 + React 19 + three.js, bez bazy danych
 i bez zewnętrznych usług – wszystkie treści są w plikach w `lib/content`.
